@@ -89,6 +89,11 @@ struct WindowHandle
  
  bool Window::create_Window(WindowSettings* Window_Settings)
 {      
+  if(Window_Settings == nullptr)
+  {
+   BRII_LOG_ERROR(BF_log::platform_t, "not creation of windows, windows settings are nullptr");
+   return false;
+  }
   SDL_WindowFlags window_Flags {}; 
   const char* nameWindow{nullptr};
   int* def_height = &Window_Settings->height_size;
@@ -108,8 +113,10 @@ struct WindowHandle
    ////CONTINUE HERE
   ///declare a new data container in locString to save the strings that the user save, to find the name of the windows faster if the user define their windows
   ///and find in the preset from engine brii for predifined string from the engine 24/11/2026 
-  nameWindow = brii::getStr_allDirCategory_f( 
+   nameWindow = brii::get_str(Window_Settings->windowName_ID);
+ 
   }
+
   else if(Window_Settings->SetUserWindow == false)
  {
   SDL_WindowDef::predifined_WindowFlags(&Window_Settings->window_Flags, &window_Flags);
@@ -120,7 +127,7 @@ struct WindowHandle
    return false;
   }
 
-  nameWindow = "predifined_name_window";
+  nameWindow = brii::get_str(); //CONTINUE HERE, complete the windows creation
  }
  
  ///consult the string of the name of the window with the windowID 

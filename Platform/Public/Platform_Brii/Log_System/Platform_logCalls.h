@@ -45,9 +45,13 @@ inline constexpr BT_String str_categoryLog(const BF_log::category& logCategory)
      {
        return BT_String("[JOB_SCHEDULE]");
      }
+    case BF_log::loc_string_t : 
+     {
+       return BT_String("[LOCALIZATION_STRING]");
+     }
    }
   
-  return BT_String{};
+  return BT_String();
  }
 inline constexpr BT_String str_logType(const BF_log::log_type& logType)
 {
@@ -67,7 +71,7 @@ inline constexpr BT_String str_logType(const BF_log::log_type& logType)
 //inline constexpr BF_log::file_w getFile_log(BF_log::category& logCategory, BF_log::log_type logType);
 
 ///this log descriptor save and show the log for each function, 
- void logDescriptor(BF_log::category& logCategory, const BF_log::log_type& logType, BT_String message, bool writeLog, bool logOrigin = false, const BT_SourceLoc& location_write = BT_SourceLoc{});
+void logDescriptor(BF_log::category& logCategory, const BF_log::log_type& logType, BT_String message, bool writeLog, bool logOrigin = false, const BT_SourceLoc& location_write = BT_SourceLoc{});
 }
 //BRII_LOG is a normal type of logs, NOT WRITE IN ANY FILE
 void BRII_LOG(BT_String message, bool logOrigin = false, const BT_SourceLoc& location_write = BT_SourceLoc{});

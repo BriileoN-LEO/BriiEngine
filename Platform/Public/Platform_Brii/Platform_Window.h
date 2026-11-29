@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dataManager/dataTypes_brii.h"
+#include "String/stringID_brii.h"
 #include "Settings/Settings_BriiEngine.h"
 
 /*
@@ -30,7 +31,7 @@ namespace brii
  
  struct WindowSettings
  {
-  uint64_t windowName_ID{};
+  BT_StringID windowName_ID{};
 
   int width_size{};
   int height_size{}; 

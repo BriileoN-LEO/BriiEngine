@@ -85,9 +85,9 @@ namespace Brii_StringFNV
  };
  
  ///this function gives me the domain(category) of the loc_str that is owned the strID
- inline constexpr size_t get_idx_domain(BT_StringID* strID)
+ inline constexpr size_t get_idx_domain(BT_StringID strID)
  {
-  BT_StringID moveCast {*strID >> domain_Shift_LocStr};
+  BT_StringID moveCast {strID >> domain_Shift_LocStr};
   return static_cast<size_t>(moveCast.get());
  }
 

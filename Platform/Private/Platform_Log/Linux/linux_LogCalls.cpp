@@ -40,8 +40,8 @@ namespace Brii_logCallsM
   
  if(writeLog == true)
  {
- BF_log::file_w file_to_save {BF_log::getFile_w(logCategory, logType)};
- internal_LogManager->insert_logCallStack(logCategory, message, file_to_save);
+  BF_log::file_w file_to_save {BF_log::getFile_w(logCategory, logType)};
+  internal_LogManager->insert_logCallStack(logCategory, message, file_to_save);
  }
  
  else if(writeLog == false)

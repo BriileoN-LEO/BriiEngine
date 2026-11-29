@@ -1,12 +1,12 @@
 
 #include "Localization/Public/LocStr_Calls.h"
 #include "Localization/LocalizationString_brii.h"
+#include "Public/Platform_Brii/Log_System/Platform_logCalls.h"
 
 static BC_locStrManager* internal_app_locStrManager{ nullptr}; ///See if is better to put this out side
 
 namespace app_BriiEngine
 {
-
  ////main localization strings from my BriiEngine
  void link_locStrManager(void* locStrM)
 {
@@ -18,21 +18,24 @@ namespace app_BriiEngine
 
 
 namespace private_LocStrCalls //this is for private function calls, only used by this file
-{
-  void save_str_in_locStr(BT_String* str, BT_StringID* strID, BF_locString::category* categoryStr) ///Save the str in LocStr from the engie
+{ 
+
+  void save_str_in_locStr(BT_String& str, BT_StringID& strID, BF_locString::category& categoryStr) ///Save the str in LocStr from the engie
   {
    if(!internal_app_locStrManager->save_str_byCategory(str, strID, categoryStr))
    {
-    ///Register the error 
-    BRII_LOG_INFO(BF_log::
+    ///CONTINUE HERE
+    ///Register that the str is saved before
+    ///continue making the calls for a str hashTable, then put this new function in the window creation SDL3_window.cpp to register the name of the window or save the string that requires the window that will be save.
+    BRII_LOG_INFO(BF_log::loc_string_t, "the string it saved before");
    }
-   
   }
 
-  const wchar_t* get_str_in_locStr(BT_StringID* strID, size_t category_idx)
+  const char* get_str_in_locStr(BT_StringID& strID, size_t category_idx) 
   {
-
+    return internal_app_locStrManager->get_str_byIdx(strID, category_idx);
   }
+
 }
 
 
@@ -75,21 +78,15 @@ namespace brii
  }
 */
 
- bool delete_str(BT_StringID* strID)
+ const char* get_str()
  {
-   for(size_t i = 0; i < BF_locString::loc_container_size; i++)
-  {
-    BC_locStr* locStr_c {internal_app_locStrManager->get_locStr_byCategory(static_cast<BF_locString::category>(i)) }; 
-    bool del_str {locStr_c->delete_str(strID)};
-   
-    if(del_str)
-   { 
-    return true;
-   }
+  return internal_app_locStrManager->get_empty_str(); 
+ }
 
-  }
- 
-  return false;
+ bool delete_str(BT_StringID strID)
+ {
+   size_t category_idx { Brii_StringFNV::get_idx_domain(strID) };   
+   return internal_app_locStrManager->delete_str(strID, category_idx);
  }
 
 }

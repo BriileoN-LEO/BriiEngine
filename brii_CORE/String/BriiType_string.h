@@ -49,9 +49,9 @@ class Brii_TypeString
  Brii_TypeString combine_operator_out(Brii_TypeString& Tstring_c);///IT RETURNS a COPY of the Tstring combined with Tstring_c
  void combine_operator_in(Brii_TypeString& Tstring_c);//IT combines the internal BT_string_internl Tstring
 
- const char* operator*(); ///operator to overload the original meaning of pointers, in this case it will be return the const char* from the Tstring
+ const char* operator*() const; ///operator to overload the original meaning of pointers, in this case it will be return the const char* from the Tstring
  
- const char* Tchar_ptr(); //DIRECT POINTER WITHOUT ANY CONVERTED TYPE OF ANSI OR UNICODE(UTF-8)
+ const char* Tchar_ptr() const; //DIRECT POINTER WITHOUT ANY CONVERTED TYPE OF ANSI OR UNICODE(UTF-8)
  
  constexpr BT_string_internal* get_TypeString();
 

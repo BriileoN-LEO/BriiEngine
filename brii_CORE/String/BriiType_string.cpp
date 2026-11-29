@@ -78,17 +78,16 @@
   this->Tstring += *Tstring_c.get_TypeString();
  } 
 
-  const char* Brii_TypeString::operator*() 
+  const char* Brii_TypeString::operator*() const 
  {
   return Tstring.c_str();
  }
 
  
- const char* Brii_TypeString::Tchar_ptr()
+ const char* Brii_TypeString::Tchar_ptr() const
  {
   return Tstring.c_str();  	
  } 
-  
 
  constexpr BT_string_internal* Brii_TypeString::get_TypeString()
  {

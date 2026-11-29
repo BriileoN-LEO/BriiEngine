@@ -3,6 +3,7 @@
 #include "String/stringID_brii.h"
 #include "Settings/Settings_locString.h"
 
+
 class Brii_localizationString
 {
  private:
@@ -13,19 +14,19 @@ class Brii_localizationString
  public: 
  Brii_localizationString() = default;
  Brii_localizationString(BF_locString::category locStr_category, size_t limits_hashTable);
- ~Brii_localizationString();
 
 // BT_StringID save_stringAndGetID(BT_String locStr); DEPRICATE
 
  ///this function save str | false == the string exists | true == string saved correctly
- bool save_str(BT_String* str, BT_StringID* strID);
+ bool save_str(BT_String str, BT_StringID strID);
 
  ///Find in the hash table if the string exists with the stringID
- BT_String* get_str_byID(BT_StringID* stringID);
- BT_String* get_str_byID(BT_StringID stringID);
+ const char* get_str_ByID(BT_StringID& strID) const;
+ //BT_String* get_str_byID(BT_StringID* stringID);
+ //BT_String* get_str_byID(BT_StringID stringID);
 
- bool delete_str(BT_StringID* str_ID);
- bool delete_str(BT_StringID str_ID);
+ bool delete_str(BT_StringID& str_ID);
+ //bool delete_str(BT_StringID str_ID);
 
 };
 
@@ -37,10 +38,11 @@ class Brii_locString_Manager
 {
  private: 
  std::array<BT_UniquePtr<BC_locStr>, BF_locString::loc_container_size> localization_strings;
-
+ std::unique_ptr<std::string> empty_str; //This string is used if there are not find any string in containers
+ 
  public:
 
- explicit constexpr Brii_locString_Manager()
+ explicit constexpr Brii_locString_Manager() : empty_str(std::make_unique<std::string>("empty_str"))
  {
   localization_strings[BF_locString::log_hashTable_p] = BTL::make_unique<BC_locStr>(BF_locString::log_str_t, BF_locString::log_hashT_size);
   localization_strings[BF_locString::directories_user_hashTable_p] = BTL::make_unique<BC_locStr>(BF_locString::directories_user_str_t, BF_locString::directories_user_hashT_size);
@@ -58,15 +60,21 @@ class Brii_locString_Manager
   ///BUILD HERE TO SAVE the strings read from CSV file
  
   //this function save str in the hashTable selected | false == the string exists | true == string saved correctly
-  bool save_str_byCategory(BT_String* str, BT_StringID* strID, BF_locString::category* locStr_category);
+  bool save_str_byCategory(BT_String& str, BT_StringID& strID, BF_locString::category& locStr_category);
+
+  const char* get_str_byIdx(BT_StringID& strID, size_t& locStr_idx) const;
+  const char* get_empty_str() const;
 
   BC_locStr* get_locStr_byCategory(BF_locString::category locStr_category); 
-  
-  BT_String* get_str_byCategory(BT_StringID stringID, BF_locString::category locStr_category);
-  BT_String* get_str_byCategory(BT_StringID* stringID, BF_locString::category locStr_category);
+
+  bool delete_str(BT_StringID&, size_t& locStr_idx);
+
+ // void destroy();
+//  BT_String* get_str_byCategory(BT_StringID stringID, BF_locString::category locStr_category);
+//  BT_String* get_str_byCategory(BT_StringID* stringID, BF_locString::category locStr_category);
    
-  BT_String* get_str_byPos(BT_StringID stringID, size_t locStr_pos);
-  BT_String* get_str_byPos(BT_StringID* stringID, size_t locStr_pos);
+//  BT_String* get_str_byPos(BT_StringID stringID, size_t locStr_pos);
+//  BT_String* get_str_byPos(BT_StringID* stringID, size_t locStr_pos);
 
 
  ////CONTINUE BUILDING the loc to find in all locStr the strings by ID 
