@@ -23,6 +23,11 @@ i{
 };*/
 
 //this class is defined in SDL3_Window.cpp or other type
+namespace WindowDef
+{
+  bool predifined_ResolutionWindow(int& height, int& width);
+}
+
 
 namespace brii
 {
@@ -32,17 +37,56 @@ namespace brii
  struct WindowSettings
  {
   BT_StringID windowName_ID{};
+//  const char* title_window{nullptr};
 
   int width_size{};
   int height_size{}; 
   
-  Brii_WindowFlags window_Flags{};
+  BF_WindowSet::windowFlags window_Flags{ BF_WindowSet::window_empty_F };
+   
+  bool setWindowsInTop{};
 
-  bool setWindowsInTop{true};
+  explicit WindowSettings(
+  BT_StringID windowName_ID_,
+  int width_size_,
+  int height_size_,
+  BF_WindowSet::windowFlags window_Flags_,
+  bool setWindowsInTop_)
+  {
+   windowName_ID = windowName_ID_;
+   
+   if((width_size_ == 0) || (height_size_ == 0))
+    {
+     if(!WindowDef::predifined_ResolutionWindow(height_size, width_size))
+      {
+       width_size = 1920;
+       height_size = 1080;
+      }
+    }
 
-  uint8_t SetUserWindow{ false }; ////to identify if the user set the window settings | false = not defined by user | true = defined by user
+   else
+   {
+    width_size = width_size_;
+    height_size = height_size_;
+   }
+
+   if(window_Flags_ == BF_WindowSet::window_empty_F)
+   {
+    window_Flags_ = BF_WindowSet::window_OpenGL_F |  ///CHANGE THIS PRESET IN THE FUTURE, register the GPU to select the API, Vulkan API in future 
+                    BF_WindowSet::window_hidden_F | 
+                    BF_WindowSet::window_high_pixel_density_F | 
+                    BF_WindowSet::window_resizable_F;
+   }
+
+    setWindowsInTop = setWindowsInTop_;
+  }
+  
+
+  //uint8_t SetUserWindow{ false }; ////to identify if the user set the window settings | false = not defined by user | true = defined by user
   //if is set the windows settings, it needs to declare all the data types from this class settings
   //- Assigned the windowsName_ID from the locStr 
+
+
 
  };
 
@@ -50,14 +94,14 @@ namespace brii
 {
   private:
   WindowHandle* Window_Context{ nullptr };
-  BT_WindowID* windows_ID{ nullptr };
+  BT_WindowID windows_ID{};
 
   public:
 
   Window();
   ~Window(); 
  
- bool create_Window(WindowSettings* Window_Settings);
+ bool create_Window(const WindowSettings& Window_Settings);
  void* get_WindowHandle() ;
  const BT_WindowID* get_WindowID() ;
  void destroy();

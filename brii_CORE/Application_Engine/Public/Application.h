@@ -18,19 +18,21 @@ namespace Application
  {
   private:
  
-  brii::WindowSettings WindowSet{};
+  brii::WindowSettings WindowSet;
   brii::GraphicsSettings GraphicsSet{};
 
   public:
 
-  explicit EngineSettings(brii::WindowSettings WindowSet_ = brii::WindowSettings(), brii::GraphicsSettings GraphicsSet_ = brii_rhi::predifined_GraphicsSettings()) : WindowSet(WindowSet_), GraphicsSet(GraphicsSet_)
+ template<typename... ArgsWindow>
+  explicit EngineSettings(ArgsWindow&&... argsW, brii::GraphicsSettings GraphicsSet_ = brii_rhi::predifined_GraphicsSettings()) : 
+  WindowSet(std::forward<ArgsWindow>(argsW)...), GraphicsSet(GraphicsSet_)
   {};
  
   ~EngineSettings();
 
   ////THIS
-  void insert_WindowSettings(brii::WindowSettings* wSet);  
-  void insert_GraphicsSettings(brii::GraphicsSettings* gSet);
+ // void insert_WindowSettings(brii::WindowSettings& wSet);  
+ // void insert_GraphicsSettings(brii::GraphicsSettings& gSet);
 
   const BF_EngineSet::render_API* get_RendererAPI();
   const brii::GraphicsSettings* get_GraphicsSet();

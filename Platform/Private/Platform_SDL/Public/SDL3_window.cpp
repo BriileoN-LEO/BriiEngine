@@ -14,6 +14,8 @@
 //FOLLOW THE INSTRUCTIONS IN OBSIDIAN
  
 
+
+
 void create_SDL_GL_Window(SDL_Window* Window, const brii::WindowSettings* Window_Settings)
 {
  if (SDL_Init(SDL_INIT_VIDEO) == false)
@@ -87,78 +89,56 @@ struct WindowHandle
  Window::Window(){};
  Window::~Window(){ destroy(); };
  
- bool Window::create_Window(WindowSettings* Window_Settings)
-{      
-  if(Window_Settings == nullptr)
+ bool Window::create_Window(const WindowSettings& Window_Settings)
+ {     
+  if(SDL_Init(SDL_INIT_VIDEO) == false)
   {
-   BRII_LOG_ERROR(BF_log::platform_t, "not creation of windows, windows settings are nullptr");
+   BRII_LOG_ERROR(BF_log::platform_t, BT_String("not init video to create window, SDL_logError = ") + SDL_GetError());
    return false;
-  }
-  SDL_WindowFlags window_Flags {}; 
-  const char* nameWindow{nullptr};
-  int* def_height = &Window_Settings->height_size;
-  int* def_witdh = &Window_Settings->width_size;
- 
-  ///GET THE API FLAG FOR SDL3
-
-  if(Window_Settings->SetUserWindow == true)
- {
-   if(!SDL_WindowDef::link_windowFlags(&Window_Settings->window_Flags, &window_Flags))
-  {
-   BRII_LOG_ERROR(BF_log::platform_t, "stop creation window, not link window flags");
-//  std::cout << "[ERROR][WINDOW] stop creation window\n";
-   return false;
-  }
-  
-   ////CONTINUE HERE
-  ///declare a new data container in locString to save the strings that the user save, to find the name of the windows faster if the user define their windows
-  ///and find in the preset from engine brii for predifined string from the engine 24/11/2026 
-   nameWindow = brii::get_str(Window_Settings->windowName_ID);
- 
-  }
-
-  else if(Window_Settings->SetUserWindow == false)
- {
-  SDL_WindowDef::predifined_WindowFlags(&Window_Settings->window_Flags, &window_Flags);
- 
-  if(!SDL_WindowDef::predifined_ResolutionWindow(def_height, def_witdh))
-  {
-   BRII_LOG_ERROR(BF_log::platform_t, "stop creation window, not predifined resolution window are assigned");
-   return false;
-  }
-
-  nameWindow = brii::get_str(); //CONTINUE HERE, complete the windows creation
- }
- 
- ///consult the string of the name of the window with the windowID 
- Window_Context->Window = SDL_CreateWindow(nameWindow, *def_witdh, *def_height, window_Flags);
-
- ///CONTINUE HERE TO CREATE THE WINDOW TO SDL3 30/08/2026
-  ///CREATE THE HASH TABLE TO SAVE ALL THE STRINGS IN RAM
-  ///use the convetion type std::wstring to save special characters, defined in dataTypes_brii.h
-
-  ////HERE CALL TO STOP THE CREATION WINDOW IF DETECTS IF CALLING THE API
-
-  SDL_SetWindowAlwaysOnTop(Window_Context->Window , Window_Settings->setWindowsInTop);
-  SDL_SetWindowPosition(Window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
-
-   if (Window == nullptr)
-  {
-   std::cout << "ERROR OpenGL | not init window\n";
-   std::string errorGL {SDL_GetError()};
-   std::cout << errorGL << "\n"; 
   } 
-  
+ 
+  if(Window_Settings.window_Flags && BF_WindowSet::window_OpenGL_F)
+ {
+  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
+  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 6);
+  SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+
+  SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+  SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+  SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8); 
  }
+
+
+  const char* nameWindow { (Window_Settings.windowName_ID != 0) ? brii::get_str(Window_Settings.windowName_ID) : brii::get_str() };
+
+  SDL_Window* windowSDL = SDL_CreateWindow(nameWindow,
+                                            Window_Settings.width_size,
+                                            Window_Settings.height_size, 
+                                            SDL_WindowDef::map_WindowFlags(Window_Settings.window_Flags));
+
+  if(windowSDL == nullptr)
+  {
+   BRII_LOG_ERROR(BF_log::platform_t, BT_String("not created the windows, SDL_logError = ") + SDL_GetError());
+   return false;
+  } 
+
+  SDL_SetWindowAlwaysOnTop(windowSDL, Window_Settings.setWindowsInTop);
+  SDL_SetWindowPosition(windowSDL, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+
+ Window_Context = new WindowHandle{ windowSDL };
+ windows_ID = static_cast<BT_WindowID>(SDL_GetWindowID(windowSDL)); 
+
+ ///CONTINUE HERE WITH THE INIT OF THE ENGINE AND MORE
+}
 
  void* Window::get_WindowHandle()  
  {
-   return static_cast<void*>(Window_Context->Window);
+  return static_cast<void*>(Window_Context->Window);
  }
 
-  const BT_WindowID* Window::get_WindowID() 
+ const BT_WindowID* Window::get_WindowID() 
  {
-  return windows_ID;
+  return &windows_ID;
  }
 
 void Window::destroy()

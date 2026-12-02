@@ -9,28 +9,26 @@
 
 
 namespace Application
-{
-
-  EngineSettings::EngineSettings() = default;
+{ 
   EngineSettings::~EngineSettings() = default;
 
   ////THIS
-  void EngineSettings::insert_WindowSettings(brii::WindowSettings* wSet){};  
-  void insert_GraphicsSettings(brii::GraphicsSettings* gSet){};
+ // void EngineSettings::insert_WindowSettings(brii::WindowSettings& wSet){};  
+//  void insert_GraphicsSettings(brii::GraphicsSettings& gSet){};
 
   const BF_EngineSet::render_API* EngineSettings::get_RendererAPI() 
   {
-   return &Graphics_Set.API;
+   return &GraphicsSet.API;
   }
 
   const brii::GraphicsSettings* EngineSettings::get_GraphicsSet()
   {
-   return &Graphics_Set;
+   return &GraphicsSet;
   }
 
   const brii::WindowSettings* EngineSettings::get_WindowSettings()
   {
-   return &Window_Settings;
+   return &WindowSet;
   } 
 
 
@@ -47,19 +45,13 @@ namespace Application
 
  void BriiEngine::init_Window()
  {
-  Brii_RHI* RHI_ptr { RHI_Manager->get_RHI_RawPtr() };
-  const Brii_Renderer_API* API_ptr {Engine_Settings.get_RendererAPI()}; 
-  Brii_RHI_Factory::create_API_RHI(RHI_ptr, API_ptr);
-  
-   if (SDL_Init(SDL_INIT_VIDEO) == false)
-  { 
-   std::cout << "ERROR not init video\n";
-   std::string errorGL {SDL_GetError()};
-   std::cout << errorGL << "\n";
-   return;
-  } 
-
+    
    
+  Brii_RHI* RHI_ptr { RHI_Manager->get_RHI_RawPtr() };
+ // const Brii_Renderer_API* API_ptr {Engine_Settings.get_RendererAPI()}; 
+//  Brii_RHI_Factory::create_API_RHI(RHI_ptr, API_ptr); 
+  
+ 
 
  }
 

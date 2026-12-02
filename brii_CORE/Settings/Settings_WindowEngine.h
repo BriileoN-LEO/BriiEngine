@@ -14,6 +14,8 @@ enum class Brii_WindowType : BT_FlagsU16
 enum class Brii_WindowFlags : BT_Window_Flags
 {
  //API
+ BRII_WINDOW_EMPTY_FLAGS = 0,
+ 
  BRII_WINDOW_OPENGL = 1,
  BRII_WINDOW_VULKAN = 1 << 1, 
  BRII_WINDOW_DIRECTX12 = 1 << 2,
@@ -40,6 +42,8 @@ namespace BF_WindowSet
  inline constexpr windowType treeworkView_WindowT = windowType::TREEWORK_VIEW;
 
  using windowFlags = Brii_WindowFlags;
+
+ inline constexpr windowFlags window_empty_F = windowFlags::BRII_WINDOW_EMPTY_FLAGS;
 
  inline constexpr windowFlags window_OpenGL_F = windowFlags::BRII_WINDOW_OPENGL;
  inline constexpr windowFlags window_Vulkan_F = windowFlags::BRII_WINDOW_VULKAN;
