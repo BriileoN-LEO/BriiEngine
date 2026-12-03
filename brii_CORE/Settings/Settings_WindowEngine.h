@@ -4,10 +4,12 @@
 
 enum class Brii_WindowType : BT_FlagsU16
  {
-  PRINCIPAL_WINDOW = 0,
-  VIEWPORT = 1,
-  RENDER = 2,
-  TREEWORK_VIEW = 3
+  EMPTY = 0,
+
+  PRINCIPAL_WINDOW = 1,
+  VIEWPORT = 2,
+  RENDER = 3,
+  TREEWORK_VIEW = 4
  };
 
 
@@ -34,9 +36,9 @@ template<> inline constexpr bool is_bitmask_flag<Brii_WindowFlags> = true;
 
 namespace BF_WindowSet
 {
- using windowType = Brii_WindowType; 
+ using windowType = Brii_WindowType; //dedicated to organize and create more windows
 
- inline constexpr windowType principal_WindowT = windowType::PRINCIPAL_WINDOW;
+ inline constexpr windowType principal_WindowT = windowType::PRINCIPAL_WINDOW; //Windows maestro
  inline constexpr windowType viewport_WindowT = windowType::VIEWPORT;
  inline constexpr windowType render_WindowT = windowType::RENDER;
  inline constexpr windowType treeworkView_WindowT = windowType::TREEWORK_VIEW;

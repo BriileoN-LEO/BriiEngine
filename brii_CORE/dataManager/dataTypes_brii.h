@@ -65,7 +65,7 @@ using BT_ios_errorFlags = BT_FlagsU16;
 //using BT_FileSystem_Flags = BT_ComponentFlags64;
 
 //SPECIFIC TYPES WINDOW
-using BT_WindowID = uint32_t;
+using BT_WindowID = BT_FlagsU16;
 using BT_Window_Flags = BT_FlagsU64;
 
 

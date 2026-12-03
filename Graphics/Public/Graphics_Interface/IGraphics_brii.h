@@ -35,6 +35,8 @@ class Brii_RHI_Manager
  
  public:
 
+ Brii_RHI_Manager() = default;
+
  Brii_RHI* get_RHI_RawPtr() const; 
 
 };

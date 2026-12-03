@@ -7,7 +7,6 @@
 #include "Public/Platform_Brii/Platform_Window.h" 
 #include "Localization/Public/LocStr_Calls.h" //to link the locStr_manager to calls
 
-
 namespace Application
 { 
   EngineSettings::~EngineSettings() = default;
@@ -26,7 +25,7 @@ namespace Application
    return &GraphicsSet;
   }
 
-  const brii::WindowSettings* EngineSettings::get_WindowSettings()
+  brii::WindowSettings* EngineSettings::get_WindowSettings()
   {
    return &WindowSet;
   } 
@@ -35,31 +34,68 @@ namespace Application
 
  //------ENGINE BRII------
 
- BriiEngine::BriiEngine(){};
- BriiEngine::~BriiEngine(){ destroy_EngineBrii(); }; 
+BriiEngine::~BriiEngine() = default;
 
- void BriiEngine::insert_Settings(EngineSettings* Engine_Settings_)
-{
 
-}
-
- void BriiEngine::init_Window()
+ bool BriiEngine::init_Window()
  {
-    
-   
-  Brii_RHI* RHI_ptr { RHI_Manager->get_RHI_RawPtr() };
- // const Brii_Renderer_API* API_ptr {Engine_Settings.get_RendererAPI()}; 
-//  Brii_RHI_Factory::create_API_RHI(RHI_ptr, API_ptr); 
+   if(!brii::init_video())
+  {
+   return false;
+  } 
+
+  int& height{Engine_Settings.get_WindowSettings()->height_size};
+  int& width{Engine_Settings.get_WindowSettings()->width_size};
   
+  ///SEE THE RESOLUTION OF THE WINDOW USER
+  if(!WindowDef::predifined_ResolutionWindow(height, width)) ///Change this, see Gemini
+  {
+   return false;
+  }
  
 
+  
+  
+  return true;
  }
 
- void BriiEngine::init_EngineBrii()
+ bool BriiEngine::init_BriiEngine()
  {
- 
+  ////RHI Creation 
+  BF_EngineSet::render_API rhi_api{BF_EngineSet::OpenGL_API};
+  ///here change the API for Vulkan in the future
+
+  RHI_Manager = BTL::make_unique<Brii_RHI_Manager>(); 
+  Brii_RHI* RHI_ptr { RHI_Manager->get_RHI_RawPtr() };
+  brii::create_API_RHI(RHI_ptr, rhi_api); 
+
+  Engine_Settings.insert_GraphicsSettings
+  (
+   rhi_api,
+   4,
+   6
+  );
+
+  ///Window manager creation
+  window_Manager = BTL::make_unique<brii::WindowManager>(); 
+
+  //Window creation
+  BF_WindowSet::windowFlags window_F {brii::map_windowFlag_RHI(rhi_api)}; 
   
-  ////HERE PUT THE ATTRIBUTES OPENGL 
+   Engine_Settings.insert_WindowSettings(
+   brii::save_str_hash("BriiEngine", BF_locString::briiEngine_presets_str_t), //Name of the windows BriiEngine, save the ID here
+   BF_WindowSet::principal_WindowT, 
+   1920,
+   1080,
+   window_F | BF_WindowSet::window_hidden_F | BF_WindowSet::window_resizable_F | BF_WindowSet::window_high_pixel_density_F,
+   true
+  );
+
+  if(!init_Window())
+  {
+   return false;
+  } 
+
 
  }
 

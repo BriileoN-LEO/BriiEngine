@@ -2,7 +2,7 @@
 
 #include "dataManager/dataTypes_brii.h"
 #include "String/stringID_brii.h"
-#include "Settings/Settings_BriiEngine.h"
+#include "Settings/Settings_WindowEngine.h"
 
 /*
  class Brii_Window
@@ -31,13 +31,16 @@ namespace WindowDef
 
 namespace brii
 {
+ bool init_video();
 
  struct WindowHandle;
  
  struct WindowSettings
  {
   BT_StringID windowName_ID{};
-//  const char* title_window{nullptr};
+//  const char* title_window{nullptr}; 
+
+  BF_WindowSet::windowType window_T{};
 
   int width_size{};
   int height_size{}; 
@@ -46,8 +49,11 @@ namespace brii
    
   bool setWindowsInTop{};
 
+  explicit WindowSettings() = default;
+
   explicit WindowSettings(
   BT_StringID windowName_ID_,
+  BF_WindowSet::windowType window_T_,
   int width_size_,
   int height_size_,
   BF_WindowSet::windowFlags window_Flags_,
@@ -55,6 +61,8 @@ namespace brii
   {
    windowName_ID = windowName_ID_;
    
+   window_T = window_T_;
+
    if((width_size_ == 0) || (height_size_ == 0))
     {
      if(!WindowDef::predifined_ResolutionWindow(height_size, width_size))
@@ -94,8 +102,9 @@ namespace brii
 {
   private:
   WindowHandle* Window_Context{ nullptr };
-  BT_WindowID windows_ID{};
-
+  BT_WindowID windows_ID{};  
+  BF_WindowSet::windowType window_T{}; 
+  
   public:
 
   Window();
@@ -119,10 +128,10 @@ namespace brii
   BT_Vector<Window> windows_container{};
  
   public:
-  WindowManager();
+  WindowManager(); 
   ~WindowManager();
 
-  void create_WindowContext(WindowSettings* API_settings);
+  void create_WindowContext(const WindowSettings& API_settings);
   bool contains_window(BT_WindowID window_ID); 
 
   Window* get_WindowContext(BT_WindowID window_ID) const;

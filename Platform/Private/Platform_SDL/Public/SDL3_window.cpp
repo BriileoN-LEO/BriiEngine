@@ -81,6 +81,20 @@ void create_SDL_GL_Window(SDL_Window* Window, const brii::WindowSettings* Window
 namespace brii
 {
 
+ bool init_video()
+{
+ if(SDL_WasInit(SDL_INIT_VIDEO) == 0)
+ {
+  if(SDL_Init(SDL_INIT_VIDEO) == false)
+  {
+   BRII_LOG_ERROR(BF_log::platform_t, BT_String("not init video, SDL_logError = ") + SDL_GetError());
+   return false;
+  } 
+ }
+
+ return true;
+}
+
 struct WindowHandle
 {
  SDL_Window* Window {nullptr};
@@ -91,11 +105,6 @@ struct WindowHandle
  
  bool Window::create_Window(const WindowSettings& Window_Settings)
  {     
-  if(SDL_Init(SDL_INIT_VIDEO) == false)
-  {
-   BRII_LOG_ERROR(BF_log::platform_t, BT_String("not init video to create window, SDL_logError = ") + SDL_GetError());
-   return false;
-  } 
  
   if(Window_Settings.window_Flags && BF_WindowSet::window_OpenGL_F)
  {
@@ -152,10 +161,9 @@ void Window::destroy()
  WindowManager::WindowManager(){};
  WindowManager::~WindowManager(){};
 
-  void WindowManager::create_WindowContext(WindowSettings* API_settings)
+ void WindowManager::create_WindowContext(const WindowSettings& API_settings)
 {
-   
-  
+  ///CONTINUE HERE, create the context window to put in the creation of the main window in Application.cpp 
 }
 
  bool WindowManager::contains_window(BT_WindowID window_ID)

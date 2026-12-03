@@ -10,9 +10,9 @@ namespace brii
 {
 
 
- void create_API_RHI(Brii_RHI* RHI, const Brii_Renderer_API* API)
+ void create_API_RHI(Brii_RHI* RHI, Brii_Renderer_API API)
  {
-  switch (*API)
+  switch (API)
  {
   case (Brii_Renderer_API::OpenGL) :
    {
@@ -38,7 +38,22 @@ namespace brii
  }
   
  }
+
+BF_WindowSet::windowFlags map_windowFlag_RHI(Brii_Renderer_API API)
+{
+ if(API == Brii_Renderer_API::OpenGL)
+ {
+  return BF_WindowSet::window_OpenGL_F;
+ }
+ ///ADD Vulkan in the future
+  
+ return BF_WindowSet::window_OpenGL_F;
 }
+
+
+}
+
+
 
 namespace brii_rhi
 { 

@@ -35,7 +35,7 @@ class brii_uniquePtrType
 
  //brii_uniquePtrType(const T&& var) noexcept = delete;
  brii_uniquePtrType(const T& var) = delete;
-  
+
  brii_uniquePtrType& operator=(brii_uniquePtrType& var) = delete;
  brii_uniquePtrType& operator=(brii_uniquePtrType&& var) noexcept
  {

@@ -83,7 +83,16 @@ namespace WindowDef
    }
 
   SDL_DisplayID main_displayID = SDL_GetPrimaryDisplay();
+  if(main_displayID == 0)
+  {
+   return false;
+  }
+
   const SDL_DisplayMode* main_displayMode = SDL_GetCurrentDisplayMode(main_displayID);
+  if(main_displayMode == nullptr)
+  {
+   return false;
+  } 
 
   height = static_cast<int>(main_displayMode->h * main_displayMode->pixel_density);
   width = static_cast<int>(main_displayMode->w * main_displayMode->pixel_density);
