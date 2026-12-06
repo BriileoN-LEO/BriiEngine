@@ -6,26 +6,15 @@
 
 namespace brii
 {
-  struct GraphicsSettings 
- { 
-   BF_EngineSet::render_API API{};
-
-    //work API version | OpenGL and Vulkan
-   int API_majorVersion{};
-   int API_minorVersion{};
-
-
- };
-
- void create_API_RHI(Brii_RHI* RHI, Brii_Renderer_API API);
-
-BF_WindowSet::windowFlags map_windowFlag_RHI(Brii_Renderer_API API);
-
+ brii::GraphicsSettings predifined_GraphicsSettings();
+ void create_API_RHI(Brii_RHI* RHI, GraphicsSettings& graphics_SetIn, Brii_Renderer_API API);
+ BF_WindowSet::windowFlags map_windowFlag_RHI(Brii_Renderer_API API);
 }
  
+///DELETE 
 namespace brii_rhi
 { 
-  brii::GraphicsSettings predifined_GraphicsSettings();
+ /// brii::GraphicsSettings predifined_GraphicsSettings();
 }
 
 

@@ -20,14 +20,14 @@ namespace Application
    return &GraphicsSet.API;
   }
 
-  const brii::GraphicsSettings* EngineSettings::get_GraphicsSet()
+  brii::GraphicsSettings& EngineSettings::get_GraphicsSet() 
   {
-   return &GraphicsSet;
+   return GraphicsSet;
   }
 
-  brii::WindowSettings* EngineSettings::get_WindowSettings()
+  brii::WindowSettings& EngineSettings::get_WindowSettings()
   {
-   return &WindowSet;
+   return WindowSet;
   } 
 
 
@@ -37,66 +37,75 @@ namespace Application
 BriiEngine::~BriiEngine() = default;
 
 
- bool BriiEngine::init_Window()
+ bool BriiEngine::init_RHI()
  {
+  RHI_Manager = BTL::make_unique<Brii_RHI_Manager>(); 
+  Brii_RHI* RHI_ptr { RHI_Manager->get_RHI_RawPtr() };
+  brii::create_API_RHI(RHI_ptr, Engine_Settings.get_GraphicsSet(), BF_EngineSet::OpenGL_API);
+
+  return true;
+ }
+
+ bool BriiEngine::init_Window()
+{
+  ///Window manager creation
+  window_Manager = BTL::make_unique<brii::WindowManager>(); 
+ 
+  //Window creation
+  BF_WindowSet::windowFlags window_F { brii::map_windowFlag_RHI(Engine_Settings.get_GraphicsSet().API) }; 
+
+  //init video
    if(!brii::init_video())
   {
    return false;
   } 
 
-  int& height{Engine_Settings.get_WindowSettings()->height_size};
-  int& width{Engine_Settings.get_WindowSettings()->width_size};
+ //--Settings window creation--
+  int height{};
+  int width{};
   
   ///SEE THE RESOLUTION OF THE WINDOW USER
   if(!WindowDef::predifined_ResolutionWindow(height, width)) ///Change this, see Gemini
   {
    return false;
   }
- 
 
-  
-  
-  return true;
+  Engine_Settings.insert_WindowSettings(
+   brii::save_str_hash("BriiEngine", BF_locString::briiEngine_presets_str_t), //Name of the windows BriiEngine, save the ID here
+   BF_WindowSet::principal_WindowT, 
+   height,
+   width,
+   window_F | BF_WindowSet::window_hidden_F | BF_WindowSet::window_resizable_F | BF_WindowSet::window_high_pixel_density_F,
+   true
+  );
+ 
+ //---------------------------
+ 
+  ///Creation of windows and return
+  return window_Manager->create_WindowContext(Engine_Settings.get_WindowSettings()); 
  }
 
  bool BriiEngine::init_BriiEngine()
  {
-  ////RHI Creation 
-  BF_EngineSet::render_API rhi_api{BF_EngineSet::OpenGL_API};
-  ///here change the API for Vulkan in the future
-
-  RHI_Manager = BTL::make_unique<Brii_RHI_Manager>(); 
-  Brii_RHI* RHI_ptr { RHI_Manager->get_RHI_RawPtr() };
-  brii::create_API_RHI(RHI_ptr, rhi_api); 
-
-  Engine_Settings.insert_GraphicsSettings
-  (
-   rhi_api,
-   4,
-   6
-  );
-
-  ///Window manager creation
-  window_Manager = BTL::make_unique<brii::WindowManager>(); 
-
-  //Window creation
-  BF_WindowSet::windowFlags window_F {brii::map_windowFlag_RHI(rhi_api)}; 
+  ////1. RHI inialization, only the settings | link the API/RHI class(virtual) with the RHI class of application 
+   if(!init_RHI())
+  {
+   return false;
+  } 
   
-   Engine_Settings.insert_WindowSettings(
-   brii::save_str_hash("BriiEngine", BF_locString::briiEngine_presets_str_t), //Name of the windows BriiEngine, save the ID here
-   BF_WindowSet::principal_WindowT, 
-   1920,
-   1080,
-   window_F | BF_WindowSet::window_hidden_F | BF_WindowSet::window_resizable_F | BF_WindowSet::window_high_pixel_density_F,
-   true
-  );
-
+  ////2. Window creation | context of SDL
   if(!init_Window())
   {
    return false;
   } 
+ 
+ 
+ ////CONTINUE HERE 06/12/2026
+ ///- Make the context of OpenGL in SDL
+ ///- Create the JobSystem
+ ///- Create the RHI to abstract OpenGL
 
-
+ return true;
  }
 
  void BriiEngine::destroy_EngineBrii()

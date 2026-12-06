@@ -93,9 +93,6 @@ namespace brii
   //uint8_t SetUserWindow{ false }; ////to identify if the user set the window settings | false = not defined by user | true = defined by user
   //if is set the windows settings, it needs to declare all the data types from this class settings
   //- Assigned the windowsName_ID from the locStr 
-
-
-
  };
 
  class Window
@@ -131,7 +128,7 @@ namespace brii
   WindowManager(); 
   ~WindowManager();
 
-  void create_WindowContext(const WindowSettings& API_settings);
+  bool create_WindowContext(const WindowSettings& Window_Settings);
   bool contains_window(BT_WindowID window_ID); 
 
   Window* get_WindowContext(BT_WindowID window_ID) const;

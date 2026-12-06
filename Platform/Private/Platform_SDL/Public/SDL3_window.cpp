@@ -136,8 +136,6 @@ struct WindowHandle
 
  Window_Context = new WindowHandle{ windowSDL };
  windows_ID = static_cast<BT_WindowID>(SDL_GetWindowID(windowSDL)); 
-
- ///CONTINUE HERE WITH THE INIT OF THE ENGINE AND MORE
 }
 
  void* Window::get_WindowHandle()  
@@ -161,9 +159,13 @@ void Window::destroy()
  WindowManager::WindowManager(){};
  WindowManager::~WindowManager(){};
 
- void WindowManager::create_WindowContext(const WindowSettings& API_settings)
+///MODIFY THIS FUNCTION IN THE FUTURE
+ bool WindowManager::create_WindowContext(const WindowSettings& Window_Settings)
 {
-  ///CONTINUE HERE, create the context window to put in the creation of the main window in Application.cpp 
+ ///CONTINUE HERE, create the context window to put in the creation of the main window in Application.cpp 
+  size_t size_wc {windows_container.size()};
+  windows_container.resize(size_wc + 1);
+ return windows_container[size_wc + 1].create_Window(Window_Settings);
 }
 
  bool WindowManager::contains_window(BT_WindowID window_ID)

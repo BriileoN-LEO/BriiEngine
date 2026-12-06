@@ -25,6 +25,19 @@ namespace BF_EngineSet
 }
 
 
+namespace brii
+{
+  struct GraphicsSettings 
+ { 
+   BF_EngineSet::render_API API{};
+
+    //work API version | OpenGL and Vulkan
+   int API_majorVersion{};
+   int API_minorVersion{};
+ 
+   uint32_t vsync{}; 
+ };
+}
 
 ////CONTINUE HERE 28/08/2026
 ////SEE WHAT I WILL DO WITH THIS, is posible to make

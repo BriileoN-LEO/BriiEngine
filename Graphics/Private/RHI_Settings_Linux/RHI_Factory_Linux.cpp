@@ -8,15 +8,22 @@
 
 namespace brii
 {
+ 
+ brii::GraphicsSettings predifined_GraphicsSettings()
+ { 
+  GraphicsSettings GS{};
+  insert_OpenGL_GS(GS);
+  return GS;
+ }
 
-
- void create_API_RHI(Brii_RHI* RHI, Brii_Renderer_API API)
+ void create_API_RHI(Brii_RHI* RHI, GraphicsSettings& graphics_SetIn, Brii_Renderer_API API)
  {
   switch (API)
  {
   case (Brii_Renderer_API::OpenGL) :
    {
-    RHI = new OpenGL_RHI(); 
+    RHI = new OpenGL_RHI();
+    insert_OpenGL_GS(graphics_SetIn);
     return; 
    }
   
@@ -55,6 +62,7 @@ BF_WindowSet::windowFlags map_windowFlag_RHI(Brii_Renderer_API API)
 
 
 
+/*
 namespace brii_rhi
 { 
   brii::GraphicsSettings predifined_GraphicsSettings()
@@ -66,6 +74,6 @@ namespace brii_rhi
    6  ///MINOR
   };
  }
-}
+}*/
 
 

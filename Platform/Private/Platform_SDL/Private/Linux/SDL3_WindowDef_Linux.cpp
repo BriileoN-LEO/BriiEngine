@@ -94,8 +94,8 @@ namespace WindowDef
    return false;
   } 
 
-  height = static_cast<int>(main_displayMode->h * main_displayMode->pixel_density);
-  width = static_cast<int>(main_displayMode->w * main_displayMode->pixel_density);
+  height = static_cast<int>(main_displayMode->h);
+  width = static_cast<int>(main_displayMode->w);
 
   return true;
  }

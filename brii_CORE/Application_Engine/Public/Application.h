@@ -25,13 +25,13 @@ namespace Application
  explicit EngineSettings() = default;
 
  template<typename... ArgsWindow>
-  explicit EngineSettings(ArgsWindow&&... argsW, brii::GraphicsSettings GraphicsSet_ = brii_rhi::predifined_GraphicsSettings()) : 
+  explicit EngineSettings(ArgsWindow&&... argsW, brii::GraphicsSettings GraphicsSet_ = brii::predifined_GraphicsSettings()) : 
   WindowSet(brii::WindowSettings(std::forward<ArgsWindow>(argsW)...)), GraphicsSet(GraphicsSet_)
   {};
 
  template<typename... ArgsWindow>
   explicit EngineSettings(ArgsWindow&&... argsW) : 
-  WindowSet(brii::WindowSettings(std::forward<ArgsWindow>(argsW)...)), GraphicsSet(brii_rhi::predifined_GraphicsSettings()){};
+  WindowSet(brii::WindowSettings(std::forward<ArgsWindow>(argsW)...)), GraphicsSet(brii::predifined_GraphicsSettings()){};
 
  
   ~EngineSettings();
@@ -53,8 +53,8 @@ namespace Application
  // void insert_GraphicsSettings(brii::GraphicsSettings& gSet);
 
   const BF_EngineSet::render_API* get_RendererAPI();
-  const brii::GraphicsSettings* get_GraphicsSet();
-  brii::WindowSettings* get_WindowSettings();
+  brii::GraphicsSettings& get_GraphicsSet();
+  brii::WindowSettings& get_WindowSettings();
  };
 
 
@@ -78,7 +78,8 @@ namespace Application
   ~BriiEngine();
  ///void insert_Settings(EngineSettings* Engine_Settings_);
 
-  bool init_Window();
+  bool init_RHI();
+  bool init_Window(); //Only initialize the principal window
   bool init_BriiEngine(); //INITIALIZE ALL SYSTEMS
   void destroy_EngineBrii();
 
