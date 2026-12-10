@@ -78,9 +78,6 @@ target_include_directories(Brii_GraphicsInterface PUBLIC ${CMAKE_CURRENT_SOURCE_
 target_include_directories(Brii_GraphicsInterface PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Graphics")
 target_include_directories(Brii_GraphicsInterface PRIVATE
 ${GRAPHICS_INTERFACE}
-)
-target_include_directories(Brii_GraphicsInterface PRIVATE 
 ${GRAPHICS_API}
 )
-
 

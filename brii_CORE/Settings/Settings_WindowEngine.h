@@ -37,11 +37,14 @@ template<> inline constexpr bool is_bitmask_flag<Brii_WindowFlags> = true;
 namespace BF_WindowSet
 {
  using windowType = Brii_WindowType; //dedicated to organize and create more windows
-
+ 
+ inline constexpr windowType empty_WindowT = windowType::EMPTY;
  inline constexpr windowType principal_WindowT = windowType::PRINCIPAL_WINDOW; //Windows maestro
  inline constexpr windowType viewport_WindowT = windowType::VIEWPORT;
  inline constexpr windowType render_WindowT = windowType::RENDER;
  inline constexpr windowType treeworkView_WindowT = windowType::TREEWORK_VIEW;
+
+ inline constexpr size_t count_windowT = 4;
 
  using windowFlags = Brii_WindowFlags;
 

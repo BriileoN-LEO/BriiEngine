@@ -17,7 +17,7 @@ public:
  virtual ~Brii_RHI() = 0; 
 
  //virtual void init_RHI() = 0;
- virtual void Initialize_API(void* windowHandle) = 0;
+ virtual bool Initialize_API(void* windowHandle) = 0;
  virtual void destroy_RHI() = 0;
 
 };
@@ -37,7 +37,8 @@ class Brii_RHI_Manager
 
  Brii_RHI_Manager() = default;
 
- Brii_RHI* get_RHI_RawPtr() const; 
+ Brii_RHI* get_RHI_RawPtr() const;
+ bool init_RHI_API(void* windowHandle) const;
 
 };
 

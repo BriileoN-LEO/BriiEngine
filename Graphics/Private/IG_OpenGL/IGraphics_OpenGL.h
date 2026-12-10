@@ -17,7 +17,7 @@ class OpenGL_RHI : public Brii_RHI
  OpenGL_RHI();
  ~OpenGL_RHI() override;
  
- void Initialize_API(void* windowHandle) override;
+ bool Initialize_API(void* windowHandle) override;
  void destroy_RHI() override;
 
 };

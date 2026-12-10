@@ -108,8 +108,11 @@ namespace brii
   ~Window(); 
  
  bool create_Window(const WindowSettings& Window_Settings);
- void* get_WindowHandle() ;
- const BT_WindowID* get_WindowID() ;
+ void* get_WindowHandle();
+ const BT_WindowID* get_WindowID();
+ 
+ bool exists();
+ 
  void destroy();
 };
 
@@ -125,13 +128,15 @@ namespace brii
   BT_Vector<Window> windows_container{};
  
   public:
-  WindowManager(); 
+  explicit WindowManager(){windows_container.resize(BF_WindowSet::count_windowT);};
   ~WindowManager();
 
   bool create_WindowContext(const WindowSettings& Window_Settings);
   bool contains_window(BT_WindowID window_ID); 
 
-  Window* get_WindowContext(BT_WindowID window_ID) const;
+  void destroy_windows();
+
+  Window* get_Window(BF_WindowSet::windowType window_ID);
   const Window* get_ConstWindowContext(BT_WindowID window_ID) const; 
  
 };

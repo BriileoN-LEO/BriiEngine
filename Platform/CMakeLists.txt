@@ -15,7 +15,7 @@ Public/Platform_Brii/Platform_Thread.h
 )
 
 set(PLATFORM_CORE_SYSTEMS
-Public/CoreSystems_Brii/Job_Scheadule.h
+Public/CoreSystems_Brii/Job_Schedule.h
 
 )
 
@@ -89,7 +89,7 @@ SOURCE_LOG_ERROR_REGISTER="${SOURCE_LOGS}/error_logs.txt"
 
 
 target_include_directories(Brii_Platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_include_directories(Brii_Platform PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Platform")
+#target_include_directories(Brii_Platform PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Platform")
 target_include_directories(Brii_Platform PRIVATE 
 ${PLATFORM_BRII}
 #${PLATFORM_SDL}

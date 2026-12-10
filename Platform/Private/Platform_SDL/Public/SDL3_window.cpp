@@ -15,69 +15,6 @@
  
 
 
-
-void create_SDL_GL_Window(SDL_Window* Window, const brii::WindowSettings* Window_Settings)
-{
- if (SDL_Init(SDL_INIT_VIDEO) == false)
- { 
-  std::cout << "ERROR OpenGL | not init video\n";
-  std::string errorGL {SDL_GetError()};
-  std::cout << errorGL << "\n";
-  assert(gWindow != nullptr); ///CHANGE this to other way to stop process 
- }
-
- else
- {
-  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
-  SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 6);
-  SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
-
-  SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
-  SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
-  SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 8);
- 
-  SDL_WindowFlags windowFlag{ SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN | SDL_WINDOW_HIGH_PIXEL_DENSITY };
-
-  Window = SDL_CreateWindow("LearningOpenGL", screenSettings::screen_w, screenSettings::screen_h, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE); //Creacion de la ventana
-  SDL_SetWindowAlwaysOnTop(Window, true);
-  SDL_SetWindowPosition(Window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
-
-   if (Window == nullptr)
-  {
-   std::cout << "ERROR OpenGL | not init window\n";
-   std::string errorGL {SDL_GetError()};
-   std::cout << errorGL << "\n"; 
-  }
-
-   else
-  {
-   contextOpenGl = SDL_GL_CreateContext(Window);  //Creacion del contexto
-   SDL_GL_SetSwapInterval(1); ///TEMPORAL
-
-   if (contextOpenGl == NULL)
-  {
-   SDL_Log("Error al crear el contexto de OpenGL");
-   SDL_Log(SDL_GetError());
-   SDL_DestroyWindow(gWindow);
-   SDL_Quit();
-   correct_init = false;
-   assert(contextOpenGl != nullptr);
-  }
-
-   else
-  {
-   if (!gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) //Inializador de glad
-   {
-    SDL_Log("Fallo al inicializar glad");
-    SDL_Log(SDL_GetError());
-    bool correct_init = false;
-   }
-  }
- }
-}
-
- }
-
 namespace brii
 {
 
@@ -140,12 +77,30 @@ struct WindowHandle
 
  void* Window::get_WindowHandle()  
  {
-  return static_cast<void*>(Window_Context->Window);
+   if(exists())
+  {
+   return static_cast<void*>(Window_Context->Window);
+  }
+
+  return nullptr;
  }
 
  const BT_WindowID* Window::get_WindowID() 
  {
   return &windows_ID;
+ }
+
+  bool Window::exists()
+ {
+   if(Window_Context != nullptr)
+  {
+   if(Window_Context->Window != nullptr)
+   {
+    return true;
+   }
+  }
+
+  return false;
  }
 
 void Window::destroy()
@@ -154,18 +109,22 @@ void Window::destroy()
   SDL_Quit();
  }
 
-
-
- WindowManager::WindowManager(){};
  WindowManager::~WindowManager(){};
 
 ///MODIFY THIS FUNCTION IN THE FUTURE
  bool WindowManager::create_WindowContext(const WindowSettings& Window_Settings)
 {
  ///CONTINUE HERE, create the context window to put in the creation of the main window in Application.cpp 
-  size_t size_wc {windows_container.size()};
-  windows_container.resize(size_wc + 1);
- return windows_container[size_wc + 1].create_Window(Window_Settings);
+ // size_t size_wc {windows_container.size()};
+  //windows_container.resize(size_wc + 1);
+ size_t pos {static_cast<size_t>(Window_Settings.window_T) - 1};
+
+ if(pos == -1)
+ {
+  return false;
+ }
+ 
+ return windows_container[pos].create_Window(Window_Settings);
 }
 
  bool WindowManager::contains_window(BT_WindowID window_ID)
@@ -181,10 +140,40 @@ void Window::destroy()
  return false; 
 }
 
-
-  Window* WindowManager::get_WindowContext(BT_WindowID window_ID) const
+ void WindowManager::destroy_windows()
  {
+   for(auto& wd : windows_container)
+  {
+   WindowHandle* wh {static_cast<WindowHandle*>(wd.get_WindowHandle())};
 
+   if(wh != nullptr)
+   {
+     if(wh->Window != nullptr)
+    {
+     SDL_DestroyWindow(wh->Window);
+    }
+   }
+  } 
+
+  
+  SDL_Quit(); 
+ }
+
+ Window* WindowManager::get_Window(BF_WindowSet::windowType window_ID) 
+ {
+  if(window_ID == BF_WindowSet::empty_WindowT)
+  { 
+   return nullptr;
+  }
+ 
+  Window* w_out{ &windows_container[static_cast<size_t>(window_ID)] }; 
+ 
+   if(w_out->exists()) //is empty the window
+  {
+   return nullptr;
+  }
+
+  return w_out;
  }
  const Window* WindowManager::get_ConstWindowContext(BT_WindowID window_ID) const
  {

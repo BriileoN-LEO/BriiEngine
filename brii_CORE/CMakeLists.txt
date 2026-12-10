@@ -2,8 +2,8 @@ cmake_minimum_required (VERSION 3.21)
 
 project(brii_CORE CXX)
 
-set(APLICATION_ENGINE
- Application_Engine/Public/Application.h
+set(CORE_SERVICES
+Core_Services/CoreServices.h
 )
 
 set(SETTINGS_ENGINE
@@ -16,7 +16,7 @@ set(SETTINGS_ENGINE
  Settings/Settings_JobSystem.h
  Settings/Settings_Thread.h
  Settings/Settings_Time.h
-}
+)
 
 set(DATA_MANAGER
 dataManager/algorithms_brii.h
@@ -35,7 +35,6 @@ dataManager/uniquePtr/uniquePtrT_brii.h
 dataManager/uniquePtr/uniquePtrT_brii.cpp
 
 dataManager/vector_brii/vectorT_brii.h
-
 )
 
 set(FILES_CORE_MANAGER
@@ -73,13 +72,14 @@ Localization/LocalizationString_brii.h
 Localization/LocalizationString_brii.cpp
 Localization/Public/SourceLocation_brii.h
 Localization/Private/SourceLocation_brii.cpp
-Localization/Public/LocStr_Call.h
-Localization/Private/LocStr_Call.cpp
+Localization/Public/LocStr_Calls.h
+Localization/Private/LocStr_Calls.cpp
 )
 
 set(DIRECTORIES_AND_FILES
- DirAssets_brii.h
- FilesAssets_brii.h
+ Directories_and_Files/Public/DirAndFile_Manager.h
+ Directories_and_Files/Public/DirAndFiles_info.h
+ Directories_and_Files/Public/FilesAssets_brii.h
 )
 
 #add_executable(briiCore
@@ -98,12 +98,16 @@ set(DIRECTORIES_AND_FILES
 
 add_library(brii_CORE STATIC
  ${APLICATION_ENGINE}
+ ${CORE_SERVICES}  #New added 08/12/2026
  ${SETTINGS_ENGINE}
  ${DATA_MANAGER}
  ${FILES_CORE_MANAGER}
  ${SYSTEM_MANAGER}
  ${THREAD_CORE}
  ${BINARIES_FORMATS}
+ ${STRING_ID_CORE}  #New added 08/12/2026
+ ${LOCALIZATION_CORE}  #New added 08/12/2026
+ ${DIRECTORIES_AND_FILES}  #New added 08/12/2026
  glm_lib.h
  libs_in_CORE.h
  main_core.h
@@ -113,9 +117,9 @@ add_library(brii_CORE STATIC
 
 if(TARGET_PLATFORM STREQUAL "PC")
 
-set(APPLICATION_PC
- Application_Engine/Private/Application_PC.cpp
-)
+ ##set(APPLICATION_PC
+ ## Application_Engine/Private/Application_PC.cpp
+ ##)
 
 target_sources(brii_CORE PRIVATE ${APPLICATION_PC})
 target_link_libraries(brii_CORE PRIVATE SDL3::SDL3-shared)
@@ -135,6 +139,7 @@ target_include_directories(brii_CORE PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/brii_CO
 
 target_include_directories(brii_CORE PRIVATE
  ${APLICATION_ENGINE}
+ ${CORE_SERVICES} #New added 08/12/2026
  ${SETTINGS_ENGINE}
  ${DATA_MANAGER}
  ${FILES_CORE_MANAGER}

@@ -1,7 +1,8 @@
 #pragma once
 
-#include "Public/Platform_Brii/Platform_Window.h"
-#include "Public/Platform_Brii/Platform_FileSystem.h"
+#include "Platform/Public/Platform_Brii/Platform_Window.h"
+#include "Platform/Public/Platform_Brii/Platform_Input.h"
+#include "Platform/Public/Platform_Brii/Platform_FileSystem.h"
 #include "Public/RHI_Settings/RHI_Factory.h"
 #include "Public/Platform_Brii/Log_System/Platform_Log.h"
 #include "systemManager/logger.h"
@@ -63,8 +64,9 @@ namespace Application
  {
   private:
   
-  BT_UniquePtr<brii::WindowManager> window_Manager; 
+  BT_UniquePtr<brii::WindowManager> window_Manager;
   BT_UniquePtr<Brii_RHI_Manager> RHI_Manager;
+  BT_UniquePtr<brii::InputManager> Input_Manager;  ///Prepare this Input Manager
   BT_UniquePtr<Brii_logManager> Log_Manager; ///THIS LOG CONTAINS ALL THE LOG TYPES FOR THE ENGINE
   BT_UniquePtr<Brii_FileSystem_Manager> FS_Manager; 
   BT_UniquePtr<brii::JobSystem> JobSystem_Manager;
@@ -80,7 +82,11 @@ namespace Application
 
   bool init_RHI();
   bool init_Window(); //Only initialize the principal window
+
   bool init_BriiEngine(); //INITIALIZE ALL SYSTEMS
+
+  void run();
+
   void destroy_EngineBrii();
 
  };

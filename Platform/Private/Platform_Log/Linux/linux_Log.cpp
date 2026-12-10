@@ -2,6 +2,7 @@
 #include "Public/Platform_Brii/Platform_FileSystem.h"
 #include "Public/Platform_Brii/Log_System/Platform_Log.h"
 #include "Localization/LocalizationString_brii.h"
+#include "Localization/Public/LocStr_Calls.h"
 #include "Directories_and_Files/Public/DirAndFile_Manager.h"
 
  ///THIS INTERNAL localization string is linked specific for the logs, it will save the logs like string, it needs to define a limit
@@ -31,8 +32,8 @@
  {
    Brii_log new_log{};
  
-   new_log.log_category = log_category;
-   new_log.messageID = internal_locStr_log->save_stringAndGetID(message);  
+   new_log.log_category = log_category; 
+   new_log.messageID = brii::save_str_hash(message, BF_locString::log_str_t);   
    new_log.file_to_save = file_to_save;
   
    logs_callStack.emplace_back(new_log); 

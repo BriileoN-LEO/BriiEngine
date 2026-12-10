@@ -6,6 +6,10 @@ cmake_minimum_required (VERSION 3.21)
 # Add source to this project's executable.
 #add_executable (learningOpenGL "learningOpenGL.cpp" "learningOpenGL.h")
 
+set(APPLICATION_ENGINE
+Application_Engine/Public/Application.h
+)
+
 
 set(BRII_SYSTEM)
 
@@ -15,6 +19,11 @@ set(BRII_SYSTEM_PC
 main_EngineBrii/main_SDL.cpp
 main_EngineBrii/main_brii.h
 )
+
+list(APPEND APPLICATION_ENGINE
+Application_Engine/Private/Application_PC.cpp
+)
+
 
 elseif(TARGET_PLATFORM STREQUAL "PC_LEGACY")
 set(OLD_BRII_SYSTEM
@@ -27,6 +36,7 @@ endif()
 
 add_executable(Learning 
 ${BRII_SYSTEM}
+${APPLICATION_ENGINE}
 "libFile.h"
 "config_window.h" "config_window.cpp" "data_save.h" "data_save.cpp"
 "control.cpp" "control.h"
@@ -120,7 +130,8 @@ assimp::assimp
 glm::glm
 ktx
 thirdParty_Libs
-)
+Brii_Platform
+Brii_GraphicsInterface)
 
 target_include_directories(Learning PUBLIC ${glm_SOURCE_DIR})
 

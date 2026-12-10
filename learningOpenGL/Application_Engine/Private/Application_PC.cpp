@@ -2,7 +2,7 @@
 
 #include <SDL3/SDL.h> 
 
-#include "Application_Engine/Public/Application.h"
+#include "../Public/Application.h"
 #include "Public/Graphics_Interface/IGraphics_brii.h"
 #include "Public/Platform_Brii/Platform_Window.h" 
 #include "Localization/Public/LocStr_Calls.h" //to link the locStr_manager to calls
@@ -85,6 +85,8 @@ BriiEngine::~BriiEngine() = default;
   return window_Manager->create_WindowContext(Engine_Settings.get_WindowSettings()); 
  }
 
+
+
  bool BriiEngine::init_BriiEngine()
  {
   ////1. RHI inialization, only the settings | link the API/RHI class(virtual) with the RHI class of application 
@@ -93,15 +95,22 @@ BriiEngine::~BriiEngine() = default;
    return false;
   } 
   
-  ////2. Window creation | context of SDL
+  ////2. Window creation | context of SDL | Principal window
   if(!init_Window())
   {
    return false;
   } 
- 
- 
- ////CONTINUE HERE 06/12/2026
- ///- Make the context of OpenGL in SDL
+
+  ////3. RHI API context creation
+  brii::Window* principal_window {window_Manager->get_Window(BF_WindowSet::principal_WindowT)};
+  if(!RHI_Manager->init_RHI_API(principal_window->get_WindowHandle()))
+ {
+  window_Manager->destroy_windows();
+  return false;
+ }
+
+ ////CONTINUE HERE 09/12/2026
+ ///- Investigate how to write the functiones of the RHI OpenGL
  ///- Create the JobSystem
  ///- Create the RHI to abstract OpenGL
 
