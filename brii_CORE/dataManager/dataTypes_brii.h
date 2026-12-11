@@ -5,10 +5,17 @@
 #ifndef LIBS_DATATYPES_BRII_H
 #define LIBS_DATATYPES_BRII_H
 
+#define GLM_ENABLE_EXPERIMENTAL
 #include "String/BriiType_string.h"
 #include "Public/portability_variables.h"
 #include "uniquePtr/uniquePtrT_brii.h"
 
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <glm/gtc/quaternion.hpp>
+#include <glm/gtx/quaternion.hpp>
+#include <glm/gtx/norm.hpp>
 #include <iostream>
 #include <type_traits>
 #include <concepts>
@@ -22,13 +29,31 @@
 //BOOL UINT, saved for booleans in structs 
 using BT_BoolStruct = uint32_t;
 
+//------------------------------------
+///TYPES UNSIGNED
+using BT_u8 = uint8_t;
+using BT_u16 = uint16_t;
+using BT_u32 = uint32_t;
+using BT_u64 = uint64_t;
+
+///TYPES SIGNED
+using BT_i8 = int8_t;
+using BT_i16 = int16_t;
+using BT_i32 = int32_t;
+using BT_i64 = int64_t;
+
+//FLOATS
+using BT_f32 = float;
+using BT_f64 = double;
+
+//------------------------------------
+
 //COMPONENT FLAGS
 using BT_FlagsU8 = uint8_t;
 using BT_FlagsU16 = uint16_t; //CHANGE THE NAME OF THIS COMPONENT FLAGS
 using BT_FlagsU32 = uint32_t;
 using BT_FlagsU64 = uint64_t;
 using BT_FlagsInt = int;
-
 
 //------------------------------------------
 
@@ -96,6 +121,13 @@ using BT_SharePtr = std::shared_ptr<T>;
 ///FUNCTION
 using BT_FuncPtr_Emp = void(*)();
 
+
+//-----------------------------------------
+///VECTOR TYPES
+using BT_Mat4 = glm::mat4;
+using BT_Vec2 = glm::vec2;
+using BT_Vec3 = glm::vec3;
+using BT_Vec4 = glm::vec4;
 
 //----------------------------------------------------------
 

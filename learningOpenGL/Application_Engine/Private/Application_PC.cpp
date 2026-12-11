@@ -109,7 +109,8 @@ BriiEngine::~BriiEngine() = default;
   return false;
  }
 
- ////CONTINUE HERE 09/12/2026
+ ////CONTINUE HERE 11/12/2026
+ ///- Continue making the RHI and the investigation of CMD to the JobSystem
  ///- Investigate how to write the functiones of the RHI OpenGL
  ///- Create the JobSystem
  ///- Create the RHI to abstract OpenGL

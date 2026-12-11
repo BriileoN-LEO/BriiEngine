@@ -134,6 +134,17 @@ endif()
 #)
 
 
+target_link_libraries(brii_CORE PRIVATE
+assimp::assimp
+glm::glm
+ktx
+thirdParty_Libs
+Brii_Platform
+Brii_GraphicsInterface
+)
+
+target_include_directories(brii_CORE PUBLIC ${glm_SOURCE_DIR})
+
 target_include_directories(brii_CORE PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(brii_CORE PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/brii_CORE")
 
@@ -155,13 +166,30 @@ target_include_directories(brii_CORE PRIVATE
  main_core.cpp
 )
 
-target_link_libraries(brii_CORE PRIVATE
-assimp::assimp
-glm::glm
-ktx
-Brii_Platform
-Brii_GraphicsInterface
-)
+if(UNIX AND NOT APPLE)
+    target_link_libraries(brii_CORE PRIVATE
+            m
+            pthread
+            dl
+    )
+
+
+    target_compile_options(brii_CORE PRIVATE
+            -Wall
+            -Wextra
+            -Werror
+    )
+
+
+endif()
+
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-Wno-error)
+    target_compile_options(brii_CORE PRIVATE -Wno-error)
+endif()
+
+
 
 #target_include_directories(briiCore PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/brii_CORE")
 #target_include_directories(briiCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

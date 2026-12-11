@@ -50,7 +50,10 @@ void OpenGL_RHI::destroy_RHI()
   SDL_GL_DestroyContext(context_SDL3); ////REMPLACE THIS CONTEXT OPENGL 
 }
 
+void OpenGL_RHI::swapBuffers()
+{
 
+}
 
 
 

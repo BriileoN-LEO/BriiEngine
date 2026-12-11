@@ -197,6 +197,7 @@ add_library(thirdParty_Libs INTERFACE
 target_include_directories(thirdParty_Libs INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 target_include_directories(thirdParty_Libs INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/ThirdPartyLibs/stb-master")
 target_include_directories(thirdParty_Libs INTERFACE ${stb_SOURCE_DIR})
+target_include_directories(thirdParty_Libs INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/libs/glm-1.0.1-light")
 
 add_subdirectory(Platform)
 add_subdirectory(Graphics)

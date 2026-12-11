@@ -7,6 +7,8 @@ project(Brii_GraphicsInterface CXX)
 set(GRAPHICS_INTERFACE
 Public/Graphics_Interface/IGraphics_brii.h
 Public/Graphics_Interface/IGraphics_brii.cpp
+Public/Graphics_Interface/IGraphics_CommandList.h
+Public/Graphics_Interface/IGraphics_Types.h
 Public/RHI_Settings/RHI_Factory.h
 )
 

@@ -106,8 +106,6 @@ namespace Clustered_Shading {
         }
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-
-
         num_tiles_Y = static_cast<int>(glm::ceil(screenSettings::screen_h / max_tileSize_Y));
         num_tiles_X = static_cast<int>(glm::ceil(screenSettings::screen_w / max_tileSize_X));
 
@@ -129,7 +127,6 @@ namespace Clustered_Shading {
 
     void renderManager_CS::load_data_editMode(unsigned int res_width, unsigned int res_height)
     {
-
         unsigned int FBO{};
         glGenFramebuffers(1, &FBO);
         // glBindFramebuffer(GL_FRAMEBUFFER, FBO);

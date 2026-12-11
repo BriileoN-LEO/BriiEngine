@@ -1,6 +1,7 @@
 #pragma once
 
 #include "dataManager/dataTypes_brii.h"
+#include "IGraphics_CommandList.h"
 #include <cstdint>
 
 ///INTERFACE GRAPHICS GLOBAL API 
@@ -19,6 +20,8 @@ public:
  //virtual void init_RHI() = 0;
  virtual bool Initialize_API(void* windowHandle) = 0;
  virtual void destroy_RHI() = 0;
+ virtual void swapBuffers() = 0;
+ 
 
 };
 
@@ -32,6 +35,7 @@ class Brii_RHI_Manager
  private:
 
  BT_UniquePtr<Brii_RHI> graphics_RHI{nullptr};
+ 
  
  public:
 
