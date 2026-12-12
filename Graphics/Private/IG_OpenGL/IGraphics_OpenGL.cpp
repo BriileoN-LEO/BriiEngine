@@ -1,7 +1,23 @@
 
 #include "IGraphics_OpenGL.h"
 #include "Core_Services/CoreServices.h"
+#include "Localization/Public/LocStr_Calls.h"
+#include "Public/MemoryManager.h"
 #include <glad/glad.h>
+
+#ifndef GL_GPU_MEMORY_INFO_DEDICATE_VIDMEM_NVX
+ #define GL_GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX 0x9047
+#endif
+
+#ifndef GL_GPU_MEMORY_INFO_CURRENT_AVAILABLE_VIDMEM_NVX
+ #define GL_GPU_MEMORY_INFO_CURRENT_AVAILABLE_VIDMEM_NVX 0x9049
+#endif
+
+#ifndef GL_TEXTURE_FREE_MEMORY_ATI
+ #define GL_TEXTURE_FREE_MEMORY_ATI 0x87FC 
+#endif 
+
+
 
 enum class OpenGL_version : BT_FlagsU32
 {
@@ -17,6 +33,79 @@ void insert_OpenGL_GS(brii::GraphicsSettings& graphics_settings)
  graphics_settings.vsync = true;
 }
 
+std::unordered_set<std::string> OpenGL_RHI::get_OpenGL_Extensions()
+{
+ GLint n_Extensions{};
+ glGetIntegerv(GL_NUM_EXTENSIONS, &n_Extensions);
+ 
+  if(n_Extensions <= 0)
+ {
+  return std::unordered_set<std::string>();
+ }
+
+ std::unordered_set<std::string> str_extensions;
+ str_extensions.reserve(static_cast<size_t>(n_Extensions));
+ 
+ for(GLuint i = 0; i < n_Extensions; i++)
+ {
+  const auto* ext { reinterpret_cast<const char*>(glGetStringi(GL_EXTENSIONS, i)) };
+  if(ext)
+  { 
+   str_extensions.emplace(ext);
+  }
+ } 
+ 
+ return str_extensions;
+}
+
+void OpenGL_RHI::set_GpuDeviceInfo()
+{
+ brii::GPU_DeviceInfo devInf {};
+
+ devInf.apiNameStrID = brii::save_str_hash("OpenGL", BF_locString::RHI_str_t);
+ devInf.rendererStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_RENDERER))), BF_locString::RHI_str_t);
+ devInf.vendorStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_VENDOR))), BF_locString::RHI_str_t);
+ devInf.versionStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_VERSION))), BF_locString::RHI_str_t);
+
+ GLint glMajor{};
+ GLint glMinor{};
+
+ glGetIntegerv(GL_MAJOR_VERSION, &glMajor);
+ glGetIntegerv(GL_MINOR_VERSION, &glMinor);
+
+ bool has42v{};
+ bool has43vñ{};
+
+ if(glMajor == 4) 
+ {
+  if(glMinor > 2)
+  {
+   GLint maxComputeInvocations{};
+   glGetIntegerv(GL_MAX_COMPUTE_WORK_GROUP_INVOCATIONS, &maxComputeInvocations); 
+   devInf.max_ComputeInvocations = static_cast<BT_u32>((maxComputeInvocations > 0) ? maxComputeInvocations : 0u);
+  
+   GLint maxImageUnits{};
+   glGetIntegerv(GL_MAX_IMAGE_UNITS, &maxImageUnits);
+   devInf.max_ImageUnits = static_cast<BT_u32>((maxImageUnits > 0) ? maxImageUnits : 0u);
+  }
+
+  else if(glMinor == 2)
+  {
+   GLint maxImageUnits{};
+   glGetIntegerv(GL_MAX_IMAGE_UNITS, &maxImageUnits);
+   devInf.max_ImageUnits = static_cast<BT_u32>((maxImageUnits > 0) ? maxImageUnits : 0u);
+  }
+ }
+
+ std::unordered_set<std::string> extOpenGL { get_OpenGL_Extensions() };
+ 
+///CONTINUE HERE 
+ ///complete the device info
+ 
+
+ 
+
+}
 
 OpenGL_RHI::OpenGL_RHI(){};
 OpenGL_RHI::~OpenGL_RHI(){};
@@ -41,6 +130,9 @@ bool OpenGL_RHI::Initialize_API(void* windowHandle)
    BRII_LOG_ERROR(BF_log::rhi_t, BT_String("not load the glad for OpenGL | SDL_error = ") + SDL_GetError());
   return false;
  }
+
+ set_GpuDeviceInfo();
+
 
  return true;
 }

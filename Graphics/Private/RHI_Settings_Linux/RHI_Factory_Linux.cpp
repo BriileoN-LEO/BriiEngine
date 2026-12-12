@@ -6,6 +6,8 @@
 #include "Private/IG_OpenGL/IGraphics_OpenGL.h"
 #include "Public/RHI_Settings/RHI_Factory.h"
 
+
+
 namespace brii
 {
  
@@ -46,19 +48,21 @@ namespace brii
   
  }
 
-BF_WindowSet::windowFlags map_windowFlag_RHI(Brii_Renderer_API API)
-{
- if(API == Brii_Renderer_API::OpenGL)
+ BF_WindowSet::windowFlags map_windowFlag_RHI(Brii_Renderer_API API)
  {
+  if(API == Brii_Renderer_API::OpenGL)
+  {
+   return BF_WindowSet::window_OpenGL_F;
+  }
+  ///ADD Vulkan in the future
+  
   return BF_WindowSet::window_OpenGL_F;
  }
- ///ADD Vulkan in the future
-  
- return BF_WindowSet::window_OpenGL_F;
+
 }
 
 
-}
+
 
 
 

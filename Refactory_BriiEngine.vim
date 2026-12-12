@@ -10,12 +10,38 @@ if expand('%') == '' && !&modified && line('$') <= 1 && getline(1) == ''
 endif
 let s:shortmess_save = &shortmess
 set shortmess+=aoO
-badd +1 learningOpenGL/Application_Engine/Public/Application.h
+badd +26 learningOpenGL/Application_Engine/Public/Application.h
+badd +0 ~/CPP_proyects/Engine_Test
+badd +75 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.cpp
+badd +22 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.h
+badd +20 Graphics/Private/RHI_Settings_Linux/RHI_Factory_Linux.cpp
+badd +11 Graphics/Public/RHI_Settings/RHI_Factory.h
+badd +42 Graphics/Public/Graphics_Interface/IGraphics_Types.h
+badd +1 Graphics/Public/Graphics_Interface/IGraphics_CommandList.h
+badd +17 Graphics/Public/Graphics_Interface/IGraphics_brii.cpp
+badd +23 Graphics/Public/Graphics_Interface/IGraphics_brii.h
+badd +25 brii_CORE/Localization/Public/LocStr_Calls.h
+badd +38 brii_CORE/Settings/Settings_locString.h
+badd +17 brii_CORE/Localization/LocalizationString_brii.cpp
+badd +37 brii_CORE/Localization/LocalizationString_brii.h
+badd +20 brii_CORE/Localization/Public/SourceLocation_brii.h
+badd +1 brii_CORE/Localization/Private/SourceLocation_brii.cpp
+badd +1 brii_CORE/Localization/Private/LocStr_Calls.cpp
+badd +73 Graphics/CMakeLists.txt
+badd +1 Platform/Public/Platform_Brii/Platform_Input.h
+badd +5 Platform/Public/Platform_Brii/Platform_Memory.h
+badd +9 brii_CORE/Private/MemoryManager.cpp
+badd +1 Platform/Public/Platform_Brii/Platform_Thread.h
+badd +7 brii_CORE/Public/MemoryManager.h
+badd +35 Platform/Public/Platform_Brii/Platform_Window.h
+badd +8 Platform/Private/Memory_OS/Linux/Platform_Memory_Linux.cpp
+badd +0 learningOpenGL/Application_Engine/Private/Application_PC.cpp
 argglobal
 %argdel
-$argadd .
-edit learningOpenGL/Application_Engine/Public/Application.h
+$argadd ~/CPP_proyects/Engine_Test
+edit learningOpenGL/Application_Engine/Private/Application_PC.cpp
 argglobal
+balt learningOpenGL/Application_Engine/Public/Application.h
 setlocal foldmethod=manual
 setlocal foldexpr=v:lua.vim.treesitter.foldexpr()
 setlocal foldmarker={{{,}}}
@@ -25,26 +51,27 @@ setlocal foldminlines=1
 setlocal foldnestmax=20
 setlocal foldenable
 silent! normal! zE
-sil! 3,9fold
-sil! 28,30fold
-sil! 27,30fold
-sil! 33,34fold
-sil! 32,34fold
-sil! 42,45fold
-sil! 41,45fold
-sil! 48,51fold
-sil! 47,51fold
-sil! 16,58fold
-sil! 62,90fold
-sil! 92,107fold
-sil! 13,109fold
+sil! 3,8fold
+sil! 18,21fold
+sil! 23,26fold
+sil! 28,31fold
+sil! 40,47fold
+sil! 58,61fold
+sil! 68,71fold
+sil! 49,86fold
+sil! 93,96fold
+sil! 99,102fold
+sil! 106,110fold
+sil! 90,120fold
+sil! 122,125fold
+sil! 10,127fold
 let &fdl = &fdl
-let s:l = 26 - ((25 * winheight(0) + 24) / 48)
+let s:l = 113 - ((31 * winheight(0) + 24) / 48)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 26
-normal! 0
+keepjumps 113
+normal! 034|
 lcd ~/CPP_proyects/Engine_Test
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'

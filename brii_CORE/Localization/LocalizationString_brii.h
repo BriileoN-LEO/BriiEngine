@@ -50,7 +50,7 @@ class Brii_locString_Manager
   localization_strings[BF_locString::directories_assetsModel_hashTable_p] = BTL::make_unique<BC_locStr>(BF_locString::directories_assets_model_str_t, BF_locString::directories_assetsModel_hashT_size);
   localization_strings[BF_locString::briiEngine_presets_hashTable_p] = BTL::make_unique<BC_locStr>(BF_locString::briiEngine_presets_str_t, BF_locString::brii_engine_presets_size);
   localization_strings[BF_locString::briiEngine_user_hashTable_p] = BTL::make_unique<BC_locStr>(BF_locString::briiEngine_user_str_t, BF_locString::brii_engine_user_size);
-
+ localization_strings[BF_locString::RHI_user_hashTable_p] = BTL::make_unique<BC_locStr>(BF_locString::RHI_str_t, BF_locString::rhi_size);
 
 //  BT_UniquePtr<int> v = BTL::make_unique<int>(1);
  }

@@ -110,6 +110,7 @@ BriiEngine::~BriiEngine() = default;
  }
 
  ////CONTINUE HERE 11/12/2026
+ ///- Complete the GPU device info
  ///- Continue making the RHI and the investigation of CMD to the JobSystem
  ///- Investigate how to write the functiones of the RHI OpenGL
  ///- Create the JobSystem
