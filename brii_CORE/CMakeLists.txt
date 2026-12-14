@@ -2,6 +2,14 @@ cmake_minimum_required (VERSION 3.21)
 
 project(brii_CORE CXX)
 
+set(PUBLIC_CORE
+ Public/MemoryManager.h
+)
+
+set(PRIVATE_CORE
+ Private/MemoryManager.cpp
+)
+
 set(CORE_SERVICES
 Core_Services/CoreServices.h
 )
@@ -108,6 +116,8 @@ add_library(brii_CORE STATIC
  ${STRING_ID_CORE}  #New added 08/12/2026
  ${LOCALIZATION_CORE}  #New added 08/12/2026
  ${DIRECTORIES_AND_FILES}  #New added 08/12/2026
+ ${PUBLIC_CORE} #New added 12/12/2026
+ ${PRIVATE_CORE} #New added 12/12/2026
  glm_lib.h
  libs_in_CORE.h
  main_core.h

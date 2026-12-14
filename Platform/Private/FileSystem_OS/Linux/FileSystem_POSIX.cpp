@@ -11,6 +11,7 @@
 #include <errno.h>
 #include <cstring>
 
+
 namespace FS_LinuxDef
 {
  using BT_Internal_FS_ID = BT_FileSystemID;
@@ -71,7 +72,6 @@ namespace FS_LinuxDef
   return 0;
  }
 
-
   
 /*
  void link_FS_flags(const BF_Ios::openMode* fs_flags, BT_ComponentFlagsInt* flags)
@@ -81,6 +81,47 @@ namespace FS_LinuxDef
  } 
 */
 
+}
+
+namespace brii::fileSys
+{
+ bool InspectPathExits(const char* path, PathStatus* infoPath)
+ {
+  struct stat info{};
+  if(stat(path, &info) == 0)
+  {
+    if(S_ISREG(info.st_mode))
+   {
+    *infoPath = RegularFilePath;
+    return true;
+   }
+
+   if(S_ISDIR(info.st_mode))
+   { 
+    *infoPath = DirectoryPath;
+    return true;
+   }
+
+  }
+ 
+  int err = errno;
+  switch(err)
+  {
+   case ENONET: *infoPath = NotFoundPath;
+   case EACCES: *infoPath = PermissionDeniedPath;
+   case ENOTDIR:
+   case ENAMETOOLONG:
+   case ELOOP: *infoPath = InvalidPath;
+   default: *infoPath = UnknownErrorPath;
+  }
+
+  return false;
+ } 
+  const char* get_InfoPathStatus(PathStatus* infoPath)
+ {
+  //WRITE THE CHARS via the info path
+  
+ }
 }
 
 

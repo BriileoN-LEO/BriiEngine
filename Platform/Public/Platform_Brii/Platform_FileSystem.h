@@ -8,8 +8,16 @@
 //#include <iostream>
 //#include <source_location>
 
+///This is specific for functions related with the fileSystem
+namespace brii::fileSys
+{
+ bool InspectPathExits(const char* path, PathStatus* infoPath);
+ const char* get_InfoPathStatus(PathStatus* infoPath);
+}
+
 struct Brii_FileSystemHandle;
 
+///The file that is created with their class, lives the FS_handle 
 class Brii_FileSystem
 {
   private:
@@ -42,7 +50,7 @@ class Brii_FileSystem
   bool is_writtenBytesMatch(ssize_t& bytes_writing, ssize_t& size_bytes_file, const BT_SourceLoc& location_write = BT_SourceLoc{}); ///This functions see if the
   ///match of the bites are written
   void restore_LastBytesWritten();
-   bool read_file(void* data_buffer, ssize_t size_bytes_read, ssize_t offset, const BT_SourceLoc& location_read = BT_SourceLoc{});
+  bool read_file(void* data_buffer, ssize_t size_bytes_read, ssize_t offset, const BT_SourceLoc& location_read = BT_SourceLoc{});
   bool is_read(ssize_t& bytes_read, const BT_SourceLoc& location_read = BT_SourceLoc{});
   bool is_readBytesMatch(ssize_t& bytes_writing, ssize_t& size_bytes_file, const BT_SourceLoc& location_read = BT_SourceLoc{});
 

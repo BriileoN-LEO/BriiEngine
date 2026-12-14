@@ -60,6 +60,17 @@ enum class Brii_FS_errors : BT_ios_errorFlags
 
 template<> inline constexpr bool is_bitmask_flag<Brii_FS_errors> = true;
 
+enum class Brii_PathStatus : BT_u8
+{ 
+ BRII_DIRECTORY,
+ BRII_REGULAR_FILE,
+ BRII_OTHER_TYPE_FILE,
+ BRII_NOT_FOUND,
+ BRII_PERMISSION_DENIED,
+ BRII_INVALID_PATH,
+ BRII_UNKNOWN_ERROR
+};
+
 
 namespace BF_Ios
 {
@@ -100,6 +111,19 @@ inline constexpr error_FS error_read_bytes_match = error_FS::BRII_ERROR_READ_BYT
 inline constexpr error_FS error_open_file = error_FS::BRII_ERROR_OPEN_FILE;
 inline constexpr error_FS error_truncate_bytes = error_FS::BRII_ERROR_TRUNCATE_BYTES;
 
+}
+
+namespace brii::fileSys
+{
+ using PathStatus = Brii_PathStatus;
+
+ inline constexpr PathStatus DirectoryPath = PathStatus::BRII_DIRECTORY;
+ inline constexpr PathStatus RegularFilePath = PathStatus::BRII_REGULAR_FILE; 
+ inline constexpr PathStatus OtherTypeFilePath = PathStatus::BRII_OTHER_TYPE_FILE;
+ inline constexpr PathStatus NotFoundPath = PathStatus::BRII_NOT_FOUND;
+ inline constexpr PathStatus PermissionDeniedPath = PathStatus::BRII_PERMISSION_DENIED;
+ inline constexpr PathStatus InvalidPath = PathStatus::BRII_INVALID_PATH;
+ inline constexpr PathStatus UnknownErrorPath = PathStatus::BRII_UNKNOWN_ERROR;
 }
 
 

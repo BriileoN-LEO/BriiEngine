@@ -3,7 +3,7 @@ cmake_minimum_required (VERSION 3.21)
 project(Brii_Platform CXX)
 
 
-set(PLATFORM_BRII 
+set(PLATFORM_BRII
 Public/Platform_Brii/Platform_Window.h
 Public/Platform_Brii/Platform_Input.h
 Public/Platform_Brii/Platform_FileSystem.h
@@ -12,14 +12,13 @@ Public/Platform_Brii/Log_System/Platform_logCalls.h
 Public/Platform_Brii/Platform_IOS.h
 Public/Platform_Brii/Platform_Types.h
 Public/Platform_Brii/Platform_Thread.h
+Public/Platform_Brii/Platform_Memory.h
 )
 
 set(PLATFORM_CORE_SYSTEMS
 Public/CoreSystems_Brii/Job_Schedule.h
 
 )
-
-
 
 add_library(Brii_Platform STATIC  
 ${PLATFORM_BRII} 
@@ -55,6 +54,7 @@ Private/Platform_Log/Linux/linux_LogCalls.cpp
 Private/Platform_Iostream/linux_IOS.cpp
 Private/CoreSystems_OS/Job_Schedule/Job_Schedule_Linux.cpp
 Private/Thread_OS/Thread_POSIX.cpp
+Private/Memory_OS/Linux/Platform_Memory_Linux.cpp 
 )
 
 target_sources(Brii_Platform PRIVATE ${PLATFORM_LINUX})

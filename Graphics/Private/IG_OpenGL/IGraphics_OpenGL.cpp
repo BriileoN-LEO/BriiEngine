@@ -97,10 +97,45 @@ void OpenGL_RHI::set_GpuDeviceInfo()
   }
  }
 
- std::unordered_set<std::string> extOpenGL { get_OpenGL_Extensions() };
- 
+ const auto extOpenGL { get_OpenGL_Extensions() };
+ auto hasExt = [&extOpenGL](const char* ext) -> bool
+ { return extOpenGL.find(ext) != extOpenGL.end(); };
+
+
+ //INFO of VRAM in NVIDIA cards
+ if(hasExt("GL_NVX_gpu_memory_info"))
+ {
+  GLint memKB{}; ///Number of kilo byres available in the video card memory
+
+  glGetIntegerv(GL_GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX, &memKB);  
+  if(memKB > 0)
+  {
+   devInf.VRAM_BudgetBytes = static_cast<BT_u64>(memKB) * 1024ULL;
+  }
+ }
+
+  //INFO of VRAM in AMD cards
+ else if(hasExt("GL_ATI_meminfo"))
+ {
+  GLint memInfoKB[4]{};
+  
+  glGetIntegerv(GL_TEXTURE_FREE_MEMORY_ATI, memInfoKB);
+  if(memInfoKB[0] > 0)
+  {
+   devInf.VRAM_BudgetBytes = static_cast<BT_u64>(memInfoKB[0]) * 1024ULL;
+  }  
+ }
+  
+ if(devInf.VRAM_BudgetBytes <= 0)
+ {
+   devInf.VRAM_BudgetBytes = brii::QuerySystemVRAMFallbackBytes();
+ }
+
+
+
 ///CONTINUE HERE 
  ///complete the device info
+ ///Write the function QuerySystemVRAMFallbackBytes() and write the function of the fileSystem of the PathStatus
  
 
  

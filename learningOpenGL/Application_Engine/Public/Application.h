@@ -68,7 +68,7 @@ namespace Application
   BT_UniquePtr<Brii_RHI_Manager> RHI_Manager;
   BT_UniquePtr<brii::InputManager> Input_Manager;  ///Prepare this Input Manager
   BT_UniquePtr<Brii_logManager> Log_Manager; ///THIS LOG CONTAINS ALL THE LOG TYPES FOR THE ENGINE
-  BT_UniquePtr<Brii_FileSystem_Manager> FS_Manager; 
+  BT_UniquePtr<Brii_FileSystem_Manager> FS_Manager; //Get control of all the files that is need to write 
   BT_UniquePtr<brii::JobSystem> JobSystem_Manager;
   BT_UniquePtr<brii::locString_Manager> locStr_Manager;
 

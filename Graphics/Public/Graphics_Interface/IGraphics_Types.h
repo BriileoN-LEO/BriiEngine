@@ -38,7 +38,7 @@ namespace brii
    BT_StringID vendorStrID{}; 
    BT_StringID versionStrID{};
    BT_StringID rendererStrID{};
-   BT_u64 VRAM_BudgetBytes{}; //OpenGL = NVIDIA(GL_NVX_gpu_memory_info) / AMD(GL_ATI_meminfo) 
+   BT_u64 VRAM_BudgetBytes{}; //OpenGL = NVIDIA(GL_NVX_gpu_memory_info) / AMD(GL_ATI_meminfo) ///TOTAL DEDICATED MEMORY OF VRAM 
    BT_u32 max_ComputeInvocations{}; //OpenGL 4.3 
    BT_u32 max_ImageUnits{}; // OpenGL 4.2
    bool supports_SubgroupOps{}; //OpenGL = GL_KHR_shader_subgroup
