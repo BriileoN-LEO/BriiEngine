@@ -78,6 +78,8 @@ using BT_String = Brii_TypeString;
 using BT_StringView = Brii_TypeStringView;
 using BT_StringContID = std::wstring; ///wstring is used to save a wide range of strings characters, defined if in the future is change 
 
+using BT_u32_String = std::u32string;
+
 ///for string localitation types
 using BT_StringID_64 = uint64_t;
 using BT_StringID_32 = uint32_t;

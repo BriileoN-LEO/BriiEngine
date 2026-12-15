@@ -4,8 +4,8 @@
 
 namespace brii
 {
- BT_u64 QuerySystemVRAMFallbackBytes()
+ BT_u64 QuerySystemVRAMFallbackBytes(const char* vendor)
  {
-  return platform_QuerySystemVRAMFallbackBytes();
+  return platform_QuerySystemVRAMFallbackBytes(vendor);
  }
 }

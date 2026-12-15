@@ -44,7 +44,8 @@ class Brii_TypeString
  Brii_TypeString operator+=(Brii_TypeString Tstring_c);
  Brii_TypeString operator+=(const BT_string_internal&& Tstring_c);
  Brii_TypeString operator+=(const char* Tstring_c); 
- 
+
+ unsigned char operator[](const size_t n) const;
  
  Brii_TypeString combine_operator_out(Brii_TypeString& Tstring_c);///IT RETURNS a COPY of the Tstring combined with Tstring_c
  void combine_operator_in(Brii_TypeString& Tstring_c);//IT combines the internal BT_string_internl Tstring
@@ -55,8 +56,14 @@ class Brii_TypeString
  
  constexpr BT_string_internal* get_TypeString();
 
+ size_t compare(const char* comp_str) const;
+ size_t compare(ssize_t start_idx, ssize_t n_char, const char* comp_str) const;
+ 
  ssize_t str_len() const;
  ssize_t str_sizeBytes() const;
+
+ ssize_t find(const char* str) const;
+
 };
 
  Brii_TypeString operator+(Brii_TypeString TS_x, Brii_TypeString TS_y); 

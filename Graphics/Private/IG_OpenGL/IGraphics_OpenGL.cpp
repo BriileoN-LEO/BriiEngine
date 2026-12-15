@@ -25,6 +25,28 @@ enum class OpenGL_version : BT_FlagsU32
  MINOR = 6
 };
 
+static const char* vendorName_to_StrID(const unsigned char* vendorStr)
+{
+ BT_String str {reinterpret_cast<const char*>(vendorStr)}; 
+
+ if(str.find("NVIDIA") != -1)
+ {
+  return "0x10de";
+ }
+
+ if((str.find("AMD") != -1) || (str.find("ATI") != -1))
+ {
+  return "0x1002";
+ }
+ 
+ if(str.find("Intel") != -1)
+ {
+  return "0x8086";
+ }
+  
+ return nullptr;
+};
+
 void insert_OpenGL_GS(brii::GraphicsSettings& graphics_settings)
 {
  graphics_settings.API = Brii_Renderer_API::OpenGL;	
@@ -128,6 +150,7 @@ void OpenGL_RHI::set_GpuDeviceInfo()
   
  if(devInf.VRAM_BudgetBytes <= 0)
  {
+   const char* vendor { vendorName_to_StrID(glGetString(GL_VENDOR)) };  
    devInf.VRAM_BudgetBytes = brii::QuerySystemVRAMFallbackBytes();
  }
 

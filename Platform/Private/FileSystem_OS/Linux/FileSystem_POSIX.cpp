@@ -85,6 +85,12 @@ namespace FS_LinuxDef
 
 namespace brii::fileSys
 {
+
+  path::path(const char* name_)
+ {
+  InspectPathExits(name_, &status);
+ }
+
  bool InspectPathExits(const char* path, PathStatus* infoPath)
  {
   struct stat info{};
@@ -119,7 +125,21 @@ namespace brii::fileSys
  } 
   const char* get_InfoPathStatus(PathStatus* infoPath)
  {
-  //WRITE THE CHARS via the info path
+   if(!infoPath)
+  { 
+   return nullptr;
+  }
+
+  switch(*infoPath)
+  {
+   case RegularFilePath: return "PathStatus = Regular file"; 
+   case DirectoryPath: return "PathStatus = Directory";
+   case OtherTypeFilePath: return "PathStatus = Other type file"; 
+   case NotFoundPath: return "PathStatus = Not found"; 
+   case PermissionDeniedPath: return "PathStatus = Permission denied"; 
+   case InvalidPath: return "PathStatus = Invalid";  
+   case UnknownErrorPath: return "PathStatus = Unknown error"; 
+  }
   
  }
 }

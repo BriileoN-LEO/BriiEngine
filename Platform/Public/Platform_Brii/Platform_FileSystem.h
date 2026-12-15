@@ -11,8 +11,19 @@
 ///This is specific for functions related with the fileSystem
 namespace brii::fileSys
 {
+ struct path
+ {
+  const char* name{};
+  PathStatus status{};
+
+  path(const char* name_);
+ };
+
+
  bool InspectPathExits(const char* path, PathStatus* infoPath);
  const char* get_InfoPathStatus(PathStatus* infoPath);
+
+
 }
 
 struct Brii_FileSystemHandle;
