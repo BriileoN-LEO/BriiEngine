@@ -14,14 +14,53 @@ namespace brii::fileSys
  struct path
  {
   const char* name{};
-  PathStatus status{};
+  PathStatus status{ notStatusPath };
 
   path(const char* name_);
  };
 
-
  bool InspectPathExits(const char* path, PathStatus* infoPath);
  const char* get_InfoPathStatus(PathStatus* infoPath);
+
+ struct handle_Iterator;
+
+ class iterator_directory
+ {
+  private:
+  handle_Iterator* iterator{ nullptr };
+ 
+  void advance();
+  void open_dir(const char* name);
+
+  public:
+  
+  explicit iterator_directory(path dir)
+  { 
+   if(dir.status == DirectoryPath)
+    {
+     open_dir(dir.name);
+    }    
+  }
+
+  explicit iterator_directory(const char* dir)
+  {
+   open_dir(dir); 
+  }
+ 
+  ~iterator_directory();
+
+  bool is_valid();
+
+  class iterator
+  {
+   private:
+    handle_Iterator* iterator { nullptr }; 
+
+   public:
+
+  };
+ };
+
 
 
 }

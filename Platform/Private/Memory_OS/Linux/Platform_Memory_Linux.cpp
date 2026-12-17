@@ -1,6 +1,7 @@
 
 #include "Public/Platform_Brii/Platform_Memory.h"
 #include "Public/Platform_Brii/Platform_FileSystem.h"
+#include <unistd.h>
 
 namespace brii
 {
@@ -16,10 +17,13 @@ namespace brii
  }
 
  BT_u64 platform_QuerySystemVRAMFallbackBytes(const char* vendor)
- {
+{
   //GET THE MEMORY VRAM of GPU
   fileSys::path dirPath {"/sys/class/drm"}; 
-  
+
+ //If the directory path exists
+  if(dirPath.status != fileSys::DirectoryPath)
+  {
 
   ///CONTINUE HERE
  ///Iterate from all the directory files
@@ -33,7 +37,21 @@ namespace brii
  /// card1 = "NVIDIA : Correct, linked with the Nvidia Vendor
  ///}
 
+  }
+ 
 
+
+ //if not exits, identify the iGPU with share memory
+  const long pages { sysconf(_SC_PHYS_PAGES) };
+  const long pageSize { sysconf(_SC_PAGE_SIZE) };
+ 
+  if(pages > 0 && pageSize > 0)
+  {
+   return (pages * pageSize) / 2ULL; 
+  }
+
+
+  return 0ULL;
  }
 
 }

@@ -61,7 +61,9 @@ enum class Brii_FS_errors : BT_ios_errorFlags
 template<> inline constexpr bool is_bitmask_flag<Brii_FS_errors> = true;
 
 enum class Brii_PathStatus : BT_u8
-{ 
+{
+ BRII_NOT_STATUS = 0,
+
  BRII_DIRECTORY,
  BRII_REGULAR_FILE,
  BRII_OTHER_TYPE_FILE,
@@ -117,6 +119,7 @@ namespace brii::fileSys
 {
  using PathStatus = Brii_PathStatus;
 
+ inline constexpr PathStatus notStatusPath = PathStatus::BRII_NOT_STATUS;
  inline constexpr PathStatus DirectoryPath = PathStatus::BRII_DIRECTORY;
  inline constexpr PathStatus RegularFilePath = PathStatus::BRII_REGULAR_FILE; 
  inline constexpr PathStatus OtherTypeFilePath = PathStatus::BRII_OTHER_TYPE_FILE;

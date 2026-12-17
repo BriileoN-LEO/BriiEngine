@@ -1,7 +1,7 @@
 #include "Public/Platform_Brii/Platform_FileSystem.h"
 #include "Public/Platform_Brii/Log_System/Platform_logCalls.h"
 #include "Settings/Settings_FileSystem.h"
-#include "Localization/LocalizationString_brii.h"
+#include "Localization/Public/LocStr_Calls.h"
 
 //LIBRARIES TO POSIX AND MORE 
 #include <unistd.h>
@@ -9,6 +9,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <errno.h>
+#include <dirent.h>
 #include <cstring>
 
 
@@ -91,6 +92,7 @@ namespace brii::fileSys
   InspectPathExits(name_, &status);
  }
 
+
  bool InspectPathExits(const char* path, PathStatus* infoPath)
  {
   struct stat info{};
@@ -123,7 +125,8 @@ namespace brii::fileSys
 
   return false;
  } 
-  const char* get_InfoPathStatus(PathStatus* infoPath)
+ 
+ const char* get_InfoPathStatus(PathStatus* infoPath)
  {
    if(!infoPath)
   { 
@@ -137,11 +140,49 @@ namespace brii::fileSys
    case OtherTypeFilePath: return "PathStatus = Other type file"; 
    case NotFoundPath: return "PathStatus = Not found"; 
    case PermissionDeniedPath: return "PathStatus = Permission denied"; 
-   case InvalidPath: return "PathStatus = Invalid";  
-   case UnknownErrorPath: return "PathStatus = Unknown error"; 
+   case InvalidPath: return "PathStatus = Invalid";
+   case UnknownErrorPath: return "PathStatus = Unknown error";
+   case notStatusPath: return "PathStatus = not status path";
   }
   
  }
+
+
+ struct handle_Iterator
+ {
+  DIR* dir_p { nullptr };
+ };
+
+ 
+ void iterator_directory::advance()
+ {
+
+ }
+
+ void iterator_directory::open_dir(const char* name)
+ {
+  if(name != nullptr)
+  {
+   iterator->dir_p = opendir(name);
+  }
+ }
+   
+ iterator_directory::~iterator_directory()
+ {
+  if(iterator->dir_p != nullptr)
+  {
+   closedir(iterator->dir_p);
+  }
+ }
+
+ bool iterator_directory::is_valid()
+ {
+  return iterator->dir_p != nullptr;
+ } 
+
+
+ 
+
 }
 
 
@@ -269,8 +310,8 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
  {
    if(bytes_writing < 0)
   {
-   BT_String* dir_file { app_BriiEngine::getStr_allDirCategory_f(&directoryF_ID) }; 
-   BRII_LOG_ERROR(BF_log::file_system_t, "is not posible write in file = " + *dir_file, false, true, location_write);
+   const char* dir_file { brii::get_str(directoryF_ID) };
+   BRII_LOG_ERROR(BF_log::file_system_t, BT_String("is not posible write in file = ") + dir_file, false, true, location_write);
 
    review_file |= BF_Ios::error_write_file;
    return false;
@@ -284,8 +325,8 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
  { 
    if(bytes_writing != size_bytes_file)
   {
-   BT_String* dir_file { app_BriiEngine::getStr_allDirCategory_f(&directoryF_ID) };
-   BRII_LOG_ERROR(BF_log::file_system_t, "the bytes written not match with the expected bytes to write in file = " + *dir_file, false, true, location_write);
+  const char* dir_file { brii::get_str(directoryF_ID) };  
+   BRII_LOG_ERROR(BF_log::file_system_t, BT_String("the bytes written not match with the expected bytes to write in file = ") + dir_file, false, true, location_write);
    BRII_LOG_ERROR(BF_log::file_system_t, "memory is full of space before writting in file, liberate space");
  
    review_file |= BF_Ios::error_write_bytes_match;
@@ -299,7 +340,7 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
  {
   //void* buffer {};
   //ssize_t last_bytes = read(FS_handle->fs_ID, buffer, number_bytes);
-  BT_String* str_dir { app_BriiEngine::getStr_allDirCategory_f(&directoryF_ID) };
+  const char* dir_file { brii::get_str(directoryF_ID) }; 
  
   if(!(open_f && BF_Ios::o_truncF))
   {
@@ -307,7 +348,7 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
    FS_handle = nullptr;
    open_f |= BF_Ios::o_truncF;  
    
-   if(!open_file(*str_dir, open_f, open_p))
+   if(!open_file(dir_file, open_f, open_p))
    { 
     review_file |= BF_Ios::error_open_file;
     return;
@@ -316,7 +357,7 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
 
   if(ftruncate(FS_handle->fs_ID, number_bytes) == -1)
   {
-   BRII_LOG_ERROR(BF_log::file_system_t, "fail restore to last written bytes, file = " + *str_dir); 
+   BRII_LOG_ERROR(BF_log::file_system_t, BT_String("fail restore to last written bytes, file = ") + dir_file); 
    review_file |= BF_Ios::error_truncate_bytes;
    return;
   }
@@ -349,8 +390,8 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
  {
   if(bytes_read < 0)
   {
-   BT_String* dir_file { app_BriiEngine::getStr_allDirCategory_f(&directoryF_ID) };
-   BRII_LOG_ERROR(BF_log::file_system_t, "is not posible read in file = " + *dir_file, false, true, location_read);
+   const char* dir_file { brii::get_str(directoryF_ID) }; 
+   BRII_LOG_ERROR(BF_log::file_system_t, BT_String("is not posible read in file = ") + dir_file, false, true, location_read);
    
    review_file |= BF_Ios::error_read_file;
    return false;
@@ -363,8 +404,8 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
  {
   if(bytes_writing != size_bytes_file)
  {
-   BT_String* dir_file { app_BriiEngine::getStr_allDirCategory_f(&directoryF_ID) };
-   BRII_LOG_ERROR(BF_log::file_system_t, "the bytes readed not match with the expected bytes to read in file = " + *dir_file, false, true, location_write);
+   const char* dir_file { brii::get_str(directoryF_ID) }; 
+   BRII_LOG_ERROR(BF_log::file_system_t, BT_String("the bytes readed not match with the expected bytes to read in file = ") + dir_file, false, true, location_write);
   // BRII_LOG_ERROR(BF_log::file_system_t, "memory is full of space before writting in file, liberate space");
 
    review_file |= BF_Ios::error_read_bytes_match;
@@ -459,9 +500,8 @@ void Brii_FileSystem_Manager::write_files_pileStack()
 
   for(auto& Psw : pile_Stack_write)
   {
-   BT_String* file_dir { app_BriiEngine::getStr_allDirCategory_f(&Psw.File_ID) }; 
-  
-   if(file_to_w.open_file(*file_dir, o_Mode, o_permission))
+   const char* file_dir { brii::get_str(Psw.File_ID) };
+   if(file_to_w.open_file(file_dir, o_Mode, o_permission))
    {
      
      BT_String str_acc{}; ///string accumulation
@@ -469,10 +509,10 @@ void Brii_FileSystem_Manager::write_files_pileStack()
 
     for(auto& ms : Psw.messagesID)
     {
-     const BT_String* Str_ms {app_BriiEngine::get_Str(&ms)}; 
-    
-     str_acc += *Str_ms;
-     bytes_Str_acc += Str_ms->str_sizeBytes();
+      BT_String Str_ms { BT_String(brii::get_str(ms)) };
+   
+     str_acc += Str_ms;
+     bytes_Str_acc += Str_ms.str_sizeBytes();
     }
 
      ssize_t bytes_offset { *file_to_w.get_numberBytes() }; 
@@ -480,14 +520,14 @@ void Brii_FileSystem_Manager::write_files_pileStack()
      
      if(!file_to_w.write_file(buffer_message, bytes_Str_acc, bytes_offset))
      {
-      BRII_LOG_ERROR(BF_log::file_system_t, "not writing message | File System Manager | file: " + *file_dir, false, true);
+      BRII_LOG_ERROR(BF_log::file_system_t, BT_String("not writing message | File System Manager | file: ") + file_dir, false, true);
       continue;
      }
      ///CONTINUE HERE TO write the files with all content of the messages
      ///Read linux_Log.cpp line 69 to read more about whats next
 
    }
-   BRII_LOG_ERROR(BF_log::file_system_t, "not write in file the pile stack | File System Manager | file = " + *file_dir, false, true);
+   BRII_LOG_ERROR(BF_log::file_system_t, BT_String("not write in file the pile stack | File System Manager | file = ") + file_dir, false, true);
   }
 
 }

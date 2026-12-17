@@ -151,12 +151,12 @@ void OpenGL_RHI::set_GpuDeviceInfo()
  if(devInf.VRAM_BudgetBytes <= 0)
  {
    const char* vendor { vendorName_to_StrID(glGetString(GL_VENDOR)) };  
-   devInf.VRAM_BudgetBytes = brii::QuerySystemVRAMFallbackBytes();
+   devInf.VRAM_BudgetBytes = brii::QuerySystemVRAMFallbackBytes(vendor);
  }
 
-
-
-///CONTINUE HERE 
+ ///CONTINUE HERE 
+ ///make the iterator class for iterate in directories, continue making it in FileSystem
+ ///insert this iterator to complete the function of QuerySystemVRAMFallbackBytes()
  ///complete the device info
  ///Write the function QuerySystemVRAMFallbackBytes() and write the function of the fileSystem of the PathStatus
  

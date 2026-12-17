@@ -12,7 +12,7 @@ let s:shortmess_save = &shortmess
 set shortmess+=aoO
 badd +71 learningOpenGL/Application_Engine/Public/Application.h
 badd +1 ~/CPP_proyects/Engine_Test
-badd +131 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.cpp
+badd +154 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.cpp
 badd +22 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.h
 badd +20 Graphics/Private/RHI_Settings_Linux/RHI_Factory_Linux.cpp
 badd +11 Graphics/Public/RHI_Settings/RHI_Factory.h
@@ -34,17 +34,17 @@ badd +9 brii_CORE/Private/MemoryManager.cpp
 badd +44 Platform/Public/Platform_Brii/Platform_Thread.h
 badd +8 brii_CORE/Public/MemoryManager.h
 badd +38 Platform/Public/Platform_Brii/Platform_Window.h
-badd +11 Platform/Private/Memory_OS/Linux/Platform_Memory_Linux.cpp
-badd +112 learningOpenGL/Application_Engine/Private/Application_PC.cpp
+badd +28 Platform/Private/Memory_OS/Linux/Platform_Memory_Linux.cpp
+badd +110 learningOpenGL/Application_Engine/Private/Application_PC.cpp
 badd +39 brii_CORE/CMakeLists.txt
 badd +57 Platform/CMakeLists.txt
-badd +16 Platform/Public/Platform_Brii/Platform_FileSystem.h
-badd +123 Platform/Private/FileSystem_OS/Linux/FileSystem_POSIX.cpp
+badd +29 Platform/Public/Platform_Brii/Platform_FileSystem.h
+badd +182 Platform/Private/FileSystem_OS/Linux/FileSystem_POSIX.cpp
 badd +208 /usr/include/fcntl.h
 badd +1 Platform/Private/FileSystem_OS/Windows/FileSystem_Windows.cpp
 badd +1 Platform/Public/Platform_Brii/Platform_Types.h
 badd +89 brii_CORE/dataManager/dataTypes_brii.h
-badd +69 brii_CORE/Settings/Settings_FileSystem.h
+badd +122 brii_CORE/Settings/Settings_FileSystem.h
 badd +1 Platform/Public/Platform_Brii/Platform_Engine.h
 badd +1 Platform/Public/Platform_Brii/Platform_IOS.h
 badd +26 /usr/include/bits/struct_stat.h
@@ -52,9 +52,9 @@ badd +125 /usr/include/sys/stat.h
 argglobal
 %argdel
 $argadd ~/CPP_proyects/Engine_Test
-edit learningOpenGL/Application_Engine/Private/Application_PC.cpp
+edit Graphics/Private/IG_OpenGL/IGraphics_OpenGL.cpp
 argglobal
-balt learningOpenGL/Application_Engine/Public/Application.h
+balt Platform/Public/Platform_Brii/Platform_FileSystem.h
 setlocal foldmethod=manual
 setlocal foldexpr=v:lua.vim.treesitter.foldexpr()
 setlocal foldmarker={{{,}}}
@@ -64,27 +64,42 @@ setlocal foldminlines=1
 setlocal foldnestmax=20
 setlocal foldenable
 silent! normal! zE
-sil! 3,8fold
-sil! 18,21fold
-sil! 23,26fold
-sil! 28,31fold
-sil! 40,47fold
-sil! 58,61fold
-sil! 68,71fold
-sil! 49,86fold
-sil! 93,96fold
-sil! 99,102fold
-sil! 106,110fold
-sil! 90,120fold
-sil! 122,125fold
-sil! 10,127fold
+sil! 2,6fold
+sil! 8,10fold
+sil! 12,14fold
+sil! 16,18fold
+sil! 22,26fold
+sil! 32,35fold
+sil! 37,40fold
+sil! 42,45fold
+sil! 28,48fold
+sil! 50,56fold
+sil! 63,66fold
+sil! 74,77fold
+sil! 71,78fold
+sil! 58,81fold
+sil! 114,119fold
+sil! 103,119fold
+sil! 101,120fold
+sil! 123,124fold
+sil! 133,136fold
+sil! 145,148fold
+sil! 140,149fold
+sil! 128,149fold
+sil! 151,155fold
+sil! 83,166fold
+sil! 177,182fold
+sil! 186,190fold
+sil! 172,196fold
+sil! 198,201fold
+sil! 203,206fold
 let &fdl = &fdl
-let s:l = 110 - ((30 * winheight(0) + 24) / 48)
+let s:l = 158 - ((27 * winheight(0) + 24) / 48)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 110
-normal! 02|
+keepjumps 158
+normal! 087|
 lcd ~/CPP_proyects/Engine_Test
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'
