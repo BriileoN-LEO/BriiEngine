@@ -155,7 +155,7 @@ void OpenGL_RHI::set_GpuDeviceInfo()
  }
 
  ///CONTINUE HERE 
- ///make the iterator class for iterate in directories, continue making it in FileSystem
+ ///make the iterator class for iterate in directories, continue making it in FileSystem, WRITE THE DIRECTORY ERRORS IN getErrorDir
  ///insert this iterator to complete the function of QuerySystemVRAMFallbackBytes()
  ///complete the device info
  ///Write the function QuerySystemVRAMFallbackBytes() and write the function of the fileSystem of the PathStatus

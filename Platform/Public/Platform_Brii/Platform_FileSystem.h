@@ -22,19 +22,28 @@ namespace brii::fileSys
  bool InspectPathExits(const char* path, PathStatus* infoPath);
  const char* get_InfoPathStatus(PathStatus* infoPath);
 
- struct handle_Iterator;
 
- class iterator_directory
+ struct get_DirEntry //this struct is to call from the iterator the name of each file
+{
+ const char* name{ nullptr };
+ bool is_Directory{ false };
+};
+
+ struct handle_DirIterator;
+ struct handle_entryDir;
+
+ class directory
  {
   private:
-  handle_Iterator* iterator{ nullptr };
- 
-  void advance();
+  handle_DirIterator* dir_iterator{ nullptr };
+  DirectoryErrorStatus* dir_errorStatus { nullptr }; 
+  int* error_Dir{};
+
   void open_dir(const char* name);
 
   public:
   
-  explicit iterator_directory(path dir)
+  explicit directory(path dir)
   { 
    if(dir.status == DirectoryPath)
     {
@@ -42,23 +51,46 @@ namespace brii::fileSys
     }    
   }
 
-  explicit iterator_directory(const char* dir)
+  explicit directory(const char* dir)
   {
    open_dir(dir); 
   }
  
-  ~iterator_directory();
+  ~directory();
 
   bool is_valid();
+  bool close(); 
+  
+  const char* getErrorDir();
 
-  class iterator
-  {
-   private:
-    handle_Iterator* iterator { nullptr }; 
+   class iterator
+   {
+    private:
+    handle_DirIterator* dir_iterator { nullptr };  
+    handle_entryDir* entryDir { nullptr };
+    DirectoryErrorStatus* dir_errorStatus { nullptr };  
+    int* error_Dir{};  
 
-   public:
+    void create_entryDir();
+    void advance();
+    
+    public:
+    explicit iterator(handle_DirIterator* dir, DirectoryErrorStatus* dir_errorStatus_, int* error_Dir_) : 
+    dir_iterator(dir), 
+    dir_errorStatus(dir_errorStatus_),
+    error_Dir(error_Dir_)
+    { create_entryDir(); advance(); };
 
-  };
+    iterator() = default;
+
+    get_DirEntry operator*() const noexcept; ///with this operator you can get access to the next file in the iterator
+    iterator& operator++(); //Advance to the next file in the iterator
+    bool operator!=(const iterator& other) const noexcept; 
+   }; 
+
+  iterator begin();
+  iterator end();
+
  };
 
 

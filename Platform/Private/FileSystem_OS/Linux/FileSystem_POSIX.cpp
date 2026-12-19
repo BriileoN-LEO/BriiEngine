@@ -73,6 +73,7 @@ namespace FS_LinuxDef
   return 0;
  }
 
+
   
 /*
  void link_FS_flags(const BF_Ios::openMode* fs_flags, BT_ComponentFlagsInt* flags)
@@ -148,40 +149,147 @@ namespace brii::fileSys
  }
 
 
- struct handle_Iterator
+ struct handle_DirIterator
  {
   DIR* dir_p { nullptr };
  };
 
- 
- void iterator_directory::advance()
- {
+  struct handle_entryDir
+ { 
+  struct dirent* m_entry { nullptr };
+ };
 
- }
-
- void iterator_directory::open_dir(const char* name)
+ void directory::open_dir(const char* name)
  {
   if(name != nullptr)
   {
-   iterator->dir_p = opendir(name);
+   errno = 0;  
+
+   dir_iterator = new handle_DirIterator();
+   dir_iterator->dir_p = opendir(name);
+ 
+   if(dir_iterator->dir_p == nullptr)
+   {
+    dir_errorStatus = new DirectoryErrorStatus(openError_Dir);
+    error_Dir = new int(errno);
+    return;
+   }
+   
+   dir_errorStatus = new DirectoryErrorStatus(notError_Dir);
+   error_Dir = new int( 0 ); 
   }
  }
    
- iterator_directory::~iterator_directory()
+ directory::~directory()
  {
-  if(iterator->dir_p != nullptr)
-  {
-   closedir(iterator->dir_p);
-  }
+  close(); 
  }
 
- bool iterator_directory::is_valid()
+ bool directory::is_valid()
  {
-  return iterator->dir_p != nullptr;
+  return dir_iterator->dir_p != nullptr;
+ }
+
+ bool directory::close()
+ {
+   if(dir_iterator->dir_p != nullptr)
+  {
+   errno = 0;
+   closedir(dir_iterator->dir_p); 
+  
+   if(dir_iterator->dir_p != nullptr)
+   {
+    *dir_errorStatus = closeError_Dir;
+     error_Dir = nullptr;
+     error_Dir = new int(errno);
+    return false;
+   }
+  }
+
+  return true;
  } 
 
+  const char* directory::getErrorDir()
+ {
+  ///CONTINUE HERE 
+  /// write all the errno error that i could have if i got a directory error
+  
+  int errno_get = errno;
+  
+  switch(errno_get)
+  {
+   case EBADF : return "errno dirIterator = Corrup directory entry or is invalid";
+   case EOVERFLOW : return "errno dirIterator = overflow the handle_entryDir, not large file support";
+   case ENOENT : return "errno dirIterator = invalid position, investigate directory corruption during iteration";
+   case EIO : return "errno dirIterator = error of I/O during iteration";
+   default : return "Not error register";
+  } 
+  
+  return "Not error register";
+ }
 
+ void directory::iterator::create_entryDir()
+ {
+  entryDir = new handle_entryDir();
+ }
+
+ void directory::iterator::advance()
+ {
+  if(dir_iterator->dir_p == nullptr)
+  {
+   return;
+  }
  
+  while(true)
+  {
+   errno = 0; //restablish errno if it was place some error before
+   entryDir->m_entry = readdir(dir_iterator->dir_p); //read the next file in directory 
+   
+   if(entryDir->m_entry == nullptr)
+   {
+    *dir_errorStatus = readError_Dir;
+    *error_Dir = errno;
+    break;
+   }
+   
+  ///if the pointer not have "." (own folder) or ".."(father folder) is find the archive or folder
+   if(std::strcmp(entryDir->m_entry->d_name, ".") != 0 &&
+      std::strcmp(entryDir->m_entry->d_name, "..") != 0)
+   {
+    break;
+   }
+ 
+  } 
+
+ }
+
+ get_DirEntry directory::iterator::operator*() const noexcept
+ { 
+  return get_DirEntry(
+   entryDir->m_entry->d_name, 
+   entryDir->m_entry->d_type == DT_DIR
+  );
+ }
+ 
+ directory::iterator& directory::iterator::operator++()
+ {
+  advance();
+  return *this;
+ }
+ bool directory::iterator::operator!=(const iterator& other) const noexcept
+ {
+  return entryDir->m_entry != other.entryDir->m_entry;
+}
+
+ directory::iterator directory::begin()
+ {
+  return iterator(dir_iterator, dir_errorStatus, error_Dir);
+ }
+ 
+ directory::iterator directory::end()
+ {
+  return iterator();
+ }
 
 }
 

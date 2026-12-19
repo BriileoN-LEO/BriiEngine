@@ -73,6 +73,13 @@ enum class Brii_PathStatus : BT_u8
  BRII_UNKNOWN_ERROR
 };
 
+enum class Brii_DirErrorStatus : BT_u8
+{
+ BRII_OPEN_DIR,
+ BRII_READ_DIR,
+ BRII_CLOSE_DIR,
+ BRII_NOT_ERROR
+};
 
 namespace BF_Ios
 {
@@ -127,6 +134,15 @@ namespace brii::fileSys
  inline constexpr PathStatus PermissionDeniedPath = PathStatus::BRII_PERMISSION_DENIED;
  inline constexpr PathStatus InvalidPath = PathStatus::BRII_INVALID_PATH;
  inline constexpr PathStatus UnknownErrorPath = PathStatus::BRII_UNKNOWN_ERROR;
+
+ using DirectoryErrorStatus = Brii_DirErrorStatus;
+
+ inline constexpr DirectoryErrorStatus openError_Dir = DirectoryErrorStatus::BRII_OPEN_DIR;
+ inline constexpr DirectoryErrorStatus readError_Dir = DirectoryErrorStatus::BRII_READ_DIR;
+ inline constexpr DirectoryErrorStatus closeError_Dir = DirectoryErrorStatus::BRII_CLOSE_DIR;
+ inline constexpr DirectoryErrorStatus notError_Dir = DirectoryErrorStatus::BRII_NOT_ERROR;
+
+
 }
 
 
