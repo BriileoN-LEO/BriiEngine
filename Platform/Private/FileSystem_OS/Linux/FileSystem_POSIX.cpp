@@ -263,6 +263,8 @@ namespace brii::fileSys
   return "Not error register";
  }
 
+
+
  void directory::iterator::create_entryDir()
  {
   entryDir = new handle_entryDir();
@@ -446,7 +448,8 @@ bool Brii_FileSystem::write_file(const void* data_buffer, ssize_t data_bytes_siz
  ///INVESTIGATE
  ///Write the file write_file_Linux en obsidian
   //const BT_String loc_info {location_write
-  BRII_LOG_ERROR(BF_log::file_system_t, "File is not open in localization = " + location_write.get_Str_Info() + " | is not posible to write file", false, true);return false; 
+  BRII_LOG_ERROR(BF_log::file_system_t, "File is not open in localization = " + location_write.get_Str_Info() + " | is not posible to write file", false, true);
+  return false; 
  }
 
 bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& location_write)
@@ -522,7 +525,7 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
    if(is_open())
    { 
     ssize_t count_bytes_read { pread(FS_handle->fs_ID, data_buffer, size_bytes_read, offset) }; 
-
+       
     return true;
    }
 
@@ -556,6 +559,18 @@ bool Brii_FileSystem::is_written(ssize_t& bytes_writing, const BT_SourceLoc& loc
   }
  
   return true;
+ }
+
+ ssize_t Brii_FileSystem::pread_file(void* data_buffer, ssize_t size_bytes_read, ssize_t offset, const BT_SourceLoc& location_write)
+ {
+   if(is_open())
+   { 
+    return pread(FS_handle->fs_ID, data_buffer, size_bytes_read, offset); 
+   }
+
+   BRII_LOG_ERROR(BF_log::file_system_t, BT_String("not file opened"), false, true, location_write);
+
+  return 0;
  }
 
  BT_String Brii_FileSystem::get_error()

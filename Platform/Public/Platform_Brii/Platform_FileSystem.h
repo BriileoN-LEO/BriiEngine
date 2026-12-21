@@ -64,6 +64,7 @@ namespace brii::fileSys
   bool exitsError();
   const char* getErrorDir();
 
+ 
    class iterator
    {
     private:
@@ -137,6 +138,8 @@ class Brii_FileSystem
   bool is_read(ssize_t& bytes_read, const BT_SourceLoc& location_read = BT_SourceLoc{});
   bool is_readBytesMatch(ssize_t& bytes_writing, ssize_t& size_bytes_file, const BT_SourceLoc& location_read = BT_SourceLoc{});
 
+  ssize_t pread_file(void* data_buffer, ssize_t size_bytes_read, ssize_t offset, const BT_SourceLoc& location_read = BT_SourceLoc{});
+
   BT_String get_error();
   const ssize_t* get_numberBytes() const
  {
@@ -192,4 +195,10 @@ class Brii_FileSystem_Manager
 
 using BC_FS_Manager = Brii_FileSystem_Manager;
 
+
+///HERE remplace the names for a brii::fileSys namespace
+namespace brii::fileSys
+{
+ using fileStream = Brii_FileSystem;
+}
 

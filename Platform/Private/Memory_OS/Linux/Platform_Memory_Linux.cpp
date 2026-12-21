@@ -17,7 +17,20 @@ namespace brii
  }
 
  BT_u64 platform_QuerySystemVRAMFallbackBytes(const char* vendor)
-{
+ {
+  auto get_Info_IGPUvram = []() -> BT_u64
+  {
+   const long pages { sysconf(_SC_PHYS_PAGES) };
+   const long pageSize { sysconf(_SC_PAGE_SIZE) };
+ 
+   if(pages > 0 && pageSize > 0)
+   {
+    return (pages * pageSize) / 2ULL; 
+   }
+
+   return 0ULL;
+ };
+
   //If theres no vendor
   //GET THE MEMORY VRAM of GPU
   fileSys::path dirPath {"/sys/class/drm"}; 
@@ -30,11 +43,10 @@ namespace brii
    fileSys::directory dirIterate {dirPath};
    if(!dirIterate.is_valid())
     {
-     return 0ULL;   
-    }
+     return get_Info_IGPUvram();   
+    } 
    
-
-   for(const auto& entryDir : fileSys::directory(dirPath))
+   for(const auto& entryDir : dirIterate)
    {
      //inspect if the file in the directory is named "card#" 
     const char* nameEntry {entryDir.name};
@@ -42,46 +54,35 @@ namespace brii
     {
      continue;
     }
-
-    BT_String cardName {dirPath.name + BT_String("/") + nameEntry};
-    fileSys::path dirPathCard {cardName.Tchar_ptr()};
-   
-    if(dirPathCard.status == fileSys::DirectoryPath || vendor != nullptr)
+ 
+    BT_String pathDir { BT_String(dirPath.name) + "/" + BT_String(nameEntry) + BT_String("/device")};
+    if(vendor != nullptr)
     {
-
+     pathDir += "/vendor";
+     fileSys::fileStream readVendor {pathDir, BF_Ios::o_readF, BF_Ios::op_standard};
+      
+     if(!readVendor.is_open())
+     {
+      continue;
+     }
      
-    }
- 
+     char bufferRead[32];
+     ssize_t bytesRead {};
+     
+     do
+     {
+      bytesRead = readVendor.pread_file(bufferRead, sizeof(bufferRead) - 1, 0); ///implement a better function for this pread 
+     } while (bytesRead == -1 && errno == EINTR);
+     
+     ///CONTINUE HERE
+    ///implement or improve the function pread_file and then continue making the read the vendor and this function 
+
+    } 
    }
-   
-
-  ///CONTINUE HERE
- ///Iterate from all the directory files
- ///find the OpenGL vendor active in the loop of all the video cards in the file "dirPath"
- ///for example
- ///vendor active OpenGL = "NVIDIA"
- ///
- ///LOOP
- ///{
- /// card0 = "AMD" : Not correct, probably internal graphics
- /// card1 = "NVIDIA : Correct, linked with the Nvidia Vendor
- ///}
-
   }
- 
-
-
+  
  //if not exits, identify the iGPU with share memory
-  const long pages { sysconf(_SC_PHYS_PAGES) };
-  const long pageSize { sysconf(_SC_PAGE_SIZE) };
- 
-  if(pages > 0 && pageSize > 0)
-  {
-   return (pages * pageSize) / 2ULL; 
-  }
-
-
-  return 0ULL;
+  return get_Info_IGPUvram(); 
  }
 
 }
