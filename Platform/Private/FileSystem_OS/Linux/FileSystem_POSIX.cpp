@@ -209,21 +209,56 @@ namespace brii::fileSys
   return true;
  } 
 
+ bool directory::exitsError(){ return error_Dir != nullptr || *error_Dir != 0; };
+
   const char* directory::getErrorDir()
  {
   ///CONTINUE HERE 
   /// write all the errno error that i could have if i got a directory error
-  
-  int errno_get = errno;
-  
-  switch(errno_get)
-  {
-   case EBADF : return "errno dirIterator = Corrup directory entry or is invalid";
-   case EOVERFLOW : return "errno dirIterator = overflow the handle_entryDir, not large file support";
-   case ENOENT : return "errno dirIterator = invalid position, investigate directory corruption during iteration";
-   case EIO : return "errno dirIterator = error of I/O during iteration";
-   default : return "Not error register";
-  } 
+ 
+  if(*error_Dir != 0)
+
+  switch(*dir_errorStatus)
+  { 
+   case openError_Dir : {
+         switch(*error_Dir)
+         {
+          case ENOENT : return "errno directory open = directory not exist, symlink is break or is an empty path characters";
+          case ENOTDIR : return "errno directory open = the path is not a directory, it could be a regular file";
+          case EACCES : return "errno directory open = denied access, need a lecture access of the folder or search of a folder father";
+          case EMFILE : return "errno directory open = your process reach the limit descriptors of open files";
+          case ENOMEM : return "errno directory open = not much RAM in the system to assign DIR writing and the internal buffer"; 
+          case ENAMETOOLONG : return "errno directory open = the complete path excceds the PATH_MAX or the name excceds the NAME_MAX";
+          case ELOOP : return "errno directory open = too many chained simbolic links of resolving the path";
+          case EFAULT : return "errno directory open = the pointer path is pointed to a invalid memory out of your space of proccess";
+          case EBADF : return "errno directory open = descriptor of file is not valid or is not open with lecture permission";
+          default : return "Not error directory open register";
+         }
+        };
+
+   case readError_Dir : { 
+         switch(*error_Dir)
+         {
+          case EBADF : return "errno directory read = Corrup directory entry or is invalid";
+          case EOVERFLOW : return "errno directory read = overflow the handle_entryDir, not large file support";
+          case ENOENT : return "errno directory read = invalid position, investigate directory corruption during iteration";
+          case EIO : return "errno directory read = error of I/O during iteration";
+          default : return "Not error directory read register";
+         }
+        };
+
+   case closeError_Dir : { 
+         switch(*error_Dir)
+         {
+          case EBADF : return "errno directory close = the DIR pointer it's not link with a valid open directory";
+          case EINTR : return "errno directory close = the operation was interrupted for system signal";       
+          default : return "Not error directory close register";
+         }
+        };
+   
+   case notError_Dir : return "Not error directory find";
+
+  };
   
   return "Not error register";
  }

@@ -159,9 +159,6 @@ void OpenGL_RHI::set_GpuDeviceInfo()
  ///insert this iterator to complete the function of QuerySystemVRAMFallbackBytes()
  ///complete the device info
  ///Write the function QuerySystemVRAMFallbackBytes() and write the function of the fileSystem of the PathStatus
- 
-
- 
 
 }
 

@@ -61,6 +61,7 @@ namespace brii::fileSys
   bool is_valid();
   bool close(); 
   
+  bool exitsError();
   const char* getErrorDir();
 
    class iterator
