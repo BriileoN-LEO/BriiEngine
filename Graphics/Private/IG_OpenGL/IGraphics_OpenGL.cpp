@@ -132,7 +132,7 @@ void OpenGL_RHI::set_GpuDeviceInfo()
   glGetIntegerv(GL_GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX, &memKB);  
   if(memKB > 0)
   {
-   devInf.VRAM_BudgetBytes = static_cast<BT_u64>(memKB) * 1024ULL;
+   devInf.vram_stats.VRAM_BudgetBytes = static_cast<BT_u64>(memKB) * 1024ULL;
   }
  }
 
@@ -144,14 +144,14 @@ void OpenGL_RHI::set_GpuDeviceInfo()
   glGetIntegerv(GL_TEXTURE_FREE_MEMORY_ATI, memInfoKB);
   if(memInfoKB[0] > 0)
   {
-   devInf.VRAM_BudgetBytes = static_cast<BT_u64>(memInfoKB[0]) * 1024ULL;
+   devInf.vram_stats.VRAM_BudgetBytes = static_cast<BT_u64>(memInfoKB[0]) * 1024ULL;
   }  
  }
   
- if(devInf.VRAM_BudgetBytes <= 0)
+ if(devInf.vram_stats.VRAM_BudgetBytes <= 0)
  {
    const char* vendor { vendorName_to_StrID(glGetString(GL_VENDOR)) };  
-   devInf.VRAM_BudgetBytes = brii::QuerySystemVRAMFallbackBytes(vendor);
+   devInf.vram_stats.VRAM_BudgetBytes = brii::QuerySystemVRAMFallbackBytes(vendor); //change this info to consult directly to the memory_class/VramMonitor_class of application 
  }
 
  ///CONTINUE HERE 

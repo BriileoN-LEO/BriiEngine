@@ -12,7 +12,7 @@ let s:shortmess_save = &shortmess
 set shortmess+=aoO
 badd +71 learningOpenGL/Application_Engine/Public/Application.h
 badd +1 ~/CPP_proyects/Engine_Test
-badd +154 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.cpp
+badd +158 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.cpp
 badd +22 Graphics/Private/IG_OpenGL/IGraphics_OpenGL.h
 badd +20 Graphics/Private/RHI_Settings_Linux/RHI_Factory_Linux.cpp
 badd +11 Graphics/Public/RHI_Settings/RHI_Factory.h
@@ -24,7 +24,7 @@ badd +25 brii_CORE/Localization/Public/LocStr_Calls.h
 badd +38 brii_CORE/Settings/Settings_locString.h
 badd +17 brii_CORE/Localization/LocalizationString_brii.cpp
 badd +37 brii_CORE/Localization/LocalizationString_brii.h
-badd +20 brii_CORE/Localization/Public/SourceLocation_brii.h
+badd +36 brii_CORE/Localization/Public/SourceLocation_brii.h
 badd +1 brii_CORE/Localization/Private/SourceLocation_brii.cpp
 badd +1 brii_CORE/Localization/Private/LocStr_Calls.cpp
 badd +73 Graphics/CMakeLists.txt
@@ -34,12 +34,12 @@ badd +9 brii_CORE/Private/MemoryManager.cpp
 badd +44 Platform/Public/Platform_Brii/Platform_Thread.h
 badd +8 brii_CORE/Public/MemoryManager.h
 badd +38 Platform/Public/Platform_Brii/Platform_Window.h
-badd +28 Platform/Private/Memory_OS/Linux/Platform_Memory_Linux.cpp
+badd +68 Platform/Private/Memory_OS/Linux/Platform_Memory_Linux.cpp
 badd +110 learningOpenGL/Application_Engine/Private/Application_PC.cpp
 badd +39 brii_CORE/CMakeLists.txt
 badd +57 Platform/CMakeLists.txt
-badd +29 Platform/Public/Platform_Brii/Platform_FileSystem.h
-badd +182 Platform/Private/FileSystem_OS/Linux/FileSystem_POSIX.cpp
+badd +149 Platform/Public/Platform_Brii/Platform_FileSystem.h
+badd +579 Platform/Private/FileSystem_OS/Linux/FileSystem_POSIX.cpp
 badd +208 /usr/include/fcntl.h
 badd +1 Platform/Private/FileSystem_OS/Windows/FileSystem_Windows.cpp
 badd +1 Platform/Public/Platform_Brii/Platform_Types.h
@@ -52,9 +52,9 @@ badd +125 /usr/include/sys/stat.h
 argglobal
 %argdel
 $argadd ~/CPP_proyects/Engine_Test
-edit Graphics/Private/IG_OpenGL/IGraphics_OpenGL.cpp
+edit Platform/Private/Memory_OS/Linux/Platform_Memory_Linux.cpp
 argglobal
-balt Platform/Public/Platform_Brii/Platform_FileSystem.h
+balt Platform/Private/FileSystem_OS/Linux/FileSystem_POSIX.cpp
 setlocal foldmethod=manual
 setlocal foldexpr=v:lua.vim.treesitter.foldexpr()
 setlocal foldmarker={{{,}}}
@@ -64,42 +64,27 @@ setlocal foldminlines=1
 setlocal foldnestmax=20
 setlocal foldenable
 silent! normal! zE
-sil! 2,6fold
-sil! 8,10fold
-sil! 12,14fold
-sil! 16,18fold
-sil! 22,26fold
-sil! 32,35fold
-sil! 37,40fold
-sil! 42,45fold
-sil! 28,48fold
-sil! 50,56fold
-sil! 63,66fold
-sil! 74,77fold
-sil! 71,78fold
-sil! 58,81fold
-sil! 114,119fold
-sil! 103,119fold
-sil! 101,120fold
-sil! 123,124fold
-sil! 133,136fold
-sil! 145,148fold
-sil! 140,149fold
-sil! 128,149fold
-sil! 151,155fold
-sil! 83,166fold
-sil! 177,182fold
-sil! 186,190fold
-sil! 172,196fold
-sil! 198,201fold
-sil! 203,206fold
+sil! 2,4fold
+sil! 11,14fold
+sil! 9,17fold
+sil! 26,29fold
+sil! 21,32fold
+sil! 44,47fold
+sil! 53,56fold
+sil! 64,67fold
+sil! 72,75fold
+sil! 59,80fold
+sil! 49,81fold
+sil! 41,82fold
+sil! 19,86fold
+sil! 6,88fold
 let &fdl = &fdl
-let s:l = 158 - ((27 * winheight(0) + 24) / 48)
+let s:l = 78 - ((31 * winheight(0) + 24) / 48)
 if s:l < 1 | let s:l = 1 | endif
 keepjumps exe s:l
 normal! zt
-keepjumps 158
-normal! 087|
+keepjumps 78
+normal! 0114|
 lcd ~/CPP_proyects/Engine_Test
 tabnext 1
 if exists('s:wipebuf') && len(win_findbuf(s:wipebuf)) == 0 && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'

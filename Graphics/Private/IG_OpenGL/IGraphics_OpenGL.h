@@ -20,6 +20,8 @@ class OpenGL_RHI : public Brii_RHI
 
  std::unordered_set<std::string> get_OpenGL_Extensions();
  void set_GpuDeviceInfo();
+ ///-consult total memory of VRAM in use, memory class in application will consult the VRAM used during runtime
+
  public:
 
  OpenGL_RHI();

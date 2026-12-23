@@ -92,7 +92,8 @@ class Brii_TypeStringView
  Brii_TypeStringView(BT_StringView_internal& T_StringViewIn);
  Brii_TypeStringView(Brii_TypeStringView& T_stringView);
  Brii_TypeStringView(const char* Tchar_view);
-  
+ //Brii_TypeStringView(const char 
+
  ~Brii_TypeStringView();
 
  BT_StringView_internal& get();

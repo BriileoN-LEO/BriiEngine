@@ -74,15 +74,43 @@ namespace brii
       bytesRead = readVendor.pread_file(bufferRead, sizeof(bufferRead) - 1, 0); ///implement a better function for this pread 
      } while (bytesRead == -1 && errno == EINTR);
      
-     ///CONTINUE HERE
-    ///implement or improve the function pread_file and then continue making the read the vendor and this function 
+     readVendor.close_file();
 
-    } 
+    if(bytesRead <= 0)
+    {
+     continue;
+    }
+     
+    while(true)
+    {
+     if(bytesRead > 0)
+     {
+      char& bR = bufferRead[bytesRead - 1];
+      switch(bR)
+      { 
+       case ('\n') : bytesRead--;
+       case ('\r') : bytesRead--;
+       case (' ') : bytesRead--;
+       default : break;
+      }
+      
+      continue;
+     }
+
+     break;
+    }
+   
+     ////CONTINUE HERE
+    ///Make this function specific for the new arquitecture of Memory and Memory monitor
+    ///save and make stay open the file for read the memory info if OpenGL not have the knowledge of the vendor
+    std::string_view vH {bufferRead, static_cast<size_t>(bytesRead)};
+//   BT_StringView vendorHex(bufferRead, static_cast<size_t>(bytesRead));
+     
    }
   }
-  
- //if not exits, identify the iGPU with share memory
-  return get_Info_IGPUvram(); 
  }
 
+
+  return get_Info_IGPUvram(); 
+ }
 }

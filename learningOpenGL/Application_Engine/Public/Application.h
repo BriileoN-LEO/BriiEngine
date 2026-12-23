@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Platform/Public/Platform_Brii/Platform_Memory.h"
 #include "Platform/Public/Platform_Brii/Platform_Window.h"
 #include "Platform/Public/Platform_Brii/Platform_Input.h"
 #include "Platform/Public/Platform_Brii/Platform_FileSystem.h"
@@ -63,7 +64,9 @@ namespace Application
   class BriiEngine
  {
   private:
-  
+ 
+  BT_UniquePtr<brii::MemoryManager> Memory_Manager;
+  BT_UniquePtr<brii::MemoryMonitor> Memory_Monitor;
   BT_UniquePtr<brii::WindowManager> window_Manager;
   BT_UniquePtr<Brii_RHI_Manager> RHI_Manager;
   BT_UniquePtr<brii::InputManager> Input_Manager;  ///Prepare this Input Manager
@@ -71,6 +74,7 @@ namespace Application
   BT_UniquePtr<Brii_FileSystem_Manager> FS_Manager; //Get control of all the files that is need to write 
   BT_UniquePtr<brii::JobSystem> JobSystem_Manager;
   BT_UniquePtr<brii::locString_Manager> locStr_Manager;
+ 
 
   //Main settings for the principal Window of the Engine 
   EngineSettings Engine_Settings{};
