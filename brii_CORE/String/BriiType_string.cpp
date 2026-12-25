@@ -185,7 +185,18 @@
  {
   this->T_StringView = Tchar_view; 
  }
+
+ Brii_TypeStringView::Brii_TypeStringView(const char* Tchar_view, size_t len) noexcept
+{
+ this->T_StringView = BT_StringView_internal(Tchar_view, len); 
+}
+
  Brii_TypeStringView::~Brii_TypeStringView() = default;
+
+ bool Brii_TypeStringView::operator!=(const char* Tchar_compare)
+ {
+  return this->T_StringView != Tchar_compare;
+ }
 
  BT_StringView_internal& Brii_TypeStringView::get()
  {

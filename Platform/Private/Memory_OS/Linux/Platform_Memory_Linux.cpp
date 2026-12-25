@@ -55,11 +55,13 @@ namespace brii
      continue;
     }
  
-    BT_String pathDir { BT_String(dirPath.name) + "/" + BT_String(nameEntry) + BT_String("/device")};
-    if(vendor != nullptr)
+    BT_String pathDir_device { BT_String(dirPath.name) + "/" + BT_String(nameEntry) + BT_String("/device")};
+   ////Vendor consult if is equal to the vendor in the file of the card
+   if(vendor != nullptr)
     {
-     pathDir += "/vendor";
-     fileSys::fileStream readVendor {pathDir, BF_Ios::o_readF, BF_Ios::op_standard};
+     BT_String pathDir_vendor = pathDir_device + "/vendor";
+      
+     fileSys::fileStream readVendor {pathDir_vendor, BF_Ios::o_readF, BF_Ios::op_standard};
       
      if(!readVendor.is_open())
      {
@@ -103,10 +105,17 @@ namespace brii
      ////CONTINUE HERE
     ///Make this function specific for the new arquitecture of Memory and Memory monitor
     ///save and make stay open the file for read the memory info if OpenGL not have the knowledge of the vendor
-    std::string_view vH {bufferRead, static_cast<size_t>(bytesRead)};
-//   BT_StringView vendorHex(bufferRead, static_cast<size_t>(bytesRead));
-     
+   // std::string_view vH {bufferRead, static_cast<size_t>(bytesRead)};
+    BT_StringView vendorHex(bufferRead, static_cast<size_t>(bytesRead));
+    if(vendorHex != vendor)
+    {
+     continue; 
+    }
+    
    }
+   
+   
+
   }
  }
 

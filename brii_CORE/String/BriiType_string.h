@@ -77,7 +77,6 @@ class Brii_TypeString
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-
 class Brii_TypeStringView
 {
  private:
@@ -92,9 +91,11 @@ class Brii_TypeStringView
  Brii_TypeStringView(BT_StringView_internal& T_StringViewIn);
  Brii_TypeStringView(Brii_TypeStringView& T_stringView);
  Brii_TypeStringView(const char* Tchar_view);
- //Brii_TypeStringView(const char 
+ Brii_TypeStringView(const char* Tchar_view, size_t len) noexcept;
 
  ~Brii_TypeStringView();
+
+ bool operator!=(const char* Tchar_compare);
 
  BT_StringView_internal& get();
  const char* data();
