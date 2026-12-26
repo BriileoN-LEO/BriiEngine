@@ -2,7 +2,10 @@
 
 #include "dataManager/dataTypes_brii.h"
 
+//This file is used only for 
+
 namespace brii
 {
-  BT_u64 QuerySystemVRAMFallbackBytes(const char* vendor);
+ bool init_GpuMemInfo(const char* vendor);
+  
 }

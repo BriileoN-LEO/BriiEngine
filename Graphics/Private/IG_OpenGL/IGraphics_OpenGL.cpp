@@ -137,6 +137,7 @@ void OpenGL_RHI::set_GpuDeviceInfo()
  }
 
   //INFO of VRAM in AMD cards
+ /*
  else if(hasExt("GL_ATI_meminfo"))
  {
   GLint memInfoKB[4]{};
@@ -146,12 +147,17 @@ void OpenGL_RHI::set_GpuDeviceInfo()
   {
    devInf.vram_stats.VRAM_BudgetBytes = static_cast<BT_u64>(memInfoKB[0]) * 1024ULL;
   }  
- }
+ }*/
   
  if(devInf.vram_stats.VRAM_BudgetBytes <= 0)
  {
    const char* vendor { vendorName_to_StrID(glGetString(GL_VENDOR)) };  
-   devInf.vram_stats.VRAM_BudgetBytes = brii::QuerySystemVRAMFallbackBytes(vendor); //change this info to consult directly to the memory_class/VramMonitor_class of application 
+   if(brii::init_GpuMemInfo(vendor))
+  {
+   ///consult the total of vram in MemoryManager.h, change somethings in the file .h or change the name 
+   ///the ManagerResources will manage the memory, so add this class
+
+  }
  }
 
  ///CONTINUE HERE 

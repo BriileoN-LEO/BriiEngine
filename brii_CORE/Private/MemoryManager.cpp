@@ -4,8 +4,8 @@
 
 namespace brii
 {
- BT_u64 QuerySystemVRAMFallbackBytes(const char* vendor)
+ bool init_GpuMemInfo(const char* vendor)
  {
-  return platform_QuerySystemVRAMFallbackBytes(vendor);
+  return activate_GPUmemMonitor(vendor);
  }
 }

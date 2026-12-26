@@ -107,7 +107,7 @@ class Brii_FileSystem
   private:
 
   Brii_FileSystemHandle* FS_handle{ nullptr }; /// the control handle that it will control per OS
-  BT_StringID directoryF_ID{ nullptr };
+  BT_StringID directoryF_ID{};
 
   BF_Ios::openMode open_f{};
   BF_Ios::openPermissions open_p{};
@@ -120,6 +120,38 @@ class Brii_FileSystem
   public:
   Brii_FileSystem();
   Brii_FileSystem(BT_StringView file_dir, BF_Ios::openMode open_flags, BF_Ios::openPermissions open_permissions);
+
+  Brii_FileSystem(Brii_FileSystem&& other_fs) noexcept : 
+  FS_handle(other_fs.FS_handle),
+  directoryF_ID(other_fs.directoryF_ID),
+  open_f(other_fs.open_f),
+  open_p(other_fs.open_p),
+  number_bytes(other_fs.number_bytes),
+  review_file(other_fs.review_file)
+  {
+   other_fs.FS_handle = nullptr;
+  }
+
+  Brii_FileSystem& operator=(Brii_FileSystem&& other_fs) noexcept 
+  {
+   if(this != &other_fs)
+   {
+    delete_FS();
+    FS_handle = nullptr;
+    
+    FS_handle = other_fs.FS_handle;
+    directoryF_ID = other_fs.directoryF_ID;
+    open_f = other_fs.open_f;
+    open_p = other_fs.open_p;
+    number_bytes = other_fs.number_bytes;
+    review_file = other_fs.review_file;
+ 
+    other_fs.FS_handle = nullptr;
+   }
+
+   return *this;
+  }
+  
   ~Brii_FileSystem();
 
 

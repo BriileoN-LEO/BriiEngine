@@ -1,10 +1,13 @@
 
 #include "Public/Platform_Brii/Platform_Memory.h"
-#include "Public/Platform_Brii/Platform_FileSystem.h"
+#include "Localization/Public/LocStr_Calls.h"
 #include <unistd.h>
 
 namespace brii
 {
+ static MemoryManager* memoryManager_linkApp{ nullptr }; 
+ static MemoryMonitor* memoryMonitor_linkApp{ nullptr };
+
  //Find the card0 prefix with the name correctly, it could be any number of card
  static bool drmCardFilter(const BT_String& name)
  { 
@@ -16,21 +19,8 @@ namespace brii
   return std::isdigit(name[4]);
  }
 
- BT_u64 platform_QuerySystemVRAMFallbackBytes(const char* vendor)
+ bool activate_GPUmemMonitor(const char* vendor)
  {
-  auto get_Info_IGPUvram = []() -> BT_u64
-  {
-   const long pages { sysconf(_SC_PHYS_PAGES) };
-   const long pageSize { sysconf(_SC_PAGE_SIZE) };
- 
-   if(pages > 0 && pageSize > 0)
-   {
-    return (pages * pageSize) / 2ULL; 
-   }
-
-   return 0ULL;
- };
-
   //If theres no vendor
   //GET THE MEMORY VRAM of GPU
   fileSys::path dirPath {"/sys/class/drm"}; 
@@ -43,7 +33,7 @@ namespace brii
    fileSys::directory dirIterate {dirPath};
    if(!dirIterate.is_valid())
     {
-     return get_Info_IGPUvram();   
+     return false; 
     } 
    
    for(const auto& entryDir : dirIterate)
@@ -111,8 +101,33 @@ namespace brii
     {
      continue; 
     }
+ 
+    readVendor.close_file();
+     
+    BT_String dir_vramUsed { pathDir_device + "/mem_info_vram_used"};
+    fileSys::fileStream usedVram_File {dir_vramUsed, BF_Ios::o_readF, BF_Ios::op_standard};
     
-   }
+    if(!usedVram_File.is_open())
+    {
+     return false;
+    }
+
+    BT_StringID vramDeviceDir_ID { brii::save_str_hash(pathDir_device, BF_locString::directories_user_str_t) };
+
+    memoryMonitor_linkApp->insert_GPUmemMonitor(
+    GPU_MemoryMonitor
+      {
+       vramDeviceDir_ID,
+       std::move(usedVram_File) ///move the filesStream file
+      }
+    );
+ 
+ ///CONTINUE HERE
+    ///only save the used VRAM file in the GPU_memoryMonitor
+    ///see IGraphics_OpenGL.cpp for more information
+
+   return true;
+  }
    
    
 
@@ -120,6 +135,65 @@ namespace brii
  }
 
 
-  return get_Info_IGPUvram(); 
+  return false; 
+ }
+
+ MemoryMonitor::MemoryMonitor(){};
+ MemoryMonitor::~MemoryMonitor(){};
+  
+ void MemoryMonitor::insert_GPUmemMonitor(GPU_MemoryMonitor in_GPUmemMonitor)
+ {
+
+  files_memMonitor_activate = true;
+ }
+
+ GPU_MemoryMonitor& MemoryMonitor::get_GPUmemMonitor() 
+ {
+  return gpu_memMonitor; 
+ }
+
+ BT_u64 MemoryMonitor::get_TotalVRAM()
+ {
+  if(files_memMonitor_activate)
+  { 
+   BT_String dir_vramTotal { BT_String(brii::get_str(gpu_memMonitor.dir_MemInfo)) + "/mem_info_vram_total"};
+   fileSys::fileStream totalVram_File {dir_vramTotal, BF_Ios::o_readF, BF_Ios::op_standard};
+   ///open and read the file "mem_info_vram_total" with the directory device in linux
+
+  }
+
+  else
+  {
+   const long pages { sysconf(_SC_PHYS_PAGES) };
+   const long pageSize { sysconf(_SC_PAGE_SIZE) };
+ 
+   if(pages > 0 && pageSize > 0)
+   {
+    return (pages * pageSize) / 2ULL; 
+   }
+
+  }
+  
+  return 0ULL;
+ }
+
+ BT_u64 get_CurrentUsedVRAM()
+ {
+ 
+ }
+
+}
+
+
+namespace app_BriiEngine
+{ 
+ void link_MemoryMonitorPlatform(brii::MemoryMonitor* memMonitor)
+ {
+  brii::memoryMonitor_linkApp = memMonitor;
+ }
+
+ void link_MemoryManagerPlatform(brii::MemoryManager* memManager)
+ {
+  brii::memoryManager_linkApp = memManager;
  }
 }

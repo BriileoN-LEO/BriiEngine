@@ -42,7 +42,7 @@ namespace brii
   {
    BT_u64 VRAM_BudgetBytes{}; //OpenGL = NVIDIA(GL_NVX_gpu_memory_info) / AMD(GL_ATI_meminfo) ///TOTAL DEDICATED MEMORY OF VRAM 
    BT_u64 VRAM_currentUsageBytes{}; ///CURRENT USAGE BYTES OF VRAM 
-   BT_u64 VRAM_engineTrack{};
+   BT_u64 VRAM_engineTrackBytes{};
    BT_u64 VRAM_peakUsageBytes{};
   };
 
