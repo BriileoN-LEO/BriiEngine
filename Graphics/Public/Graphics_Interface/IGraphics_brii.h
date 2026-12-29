@@ -2,6 +2,7 @@
 
 #include "dataManager/dataTypes_brii.h"
 #include "IGraphics_CommandList.h"
+#include "IGraphics_Types.h"
 #include <cstdint>
 
 ///INTERFACE GRAPHICS GLOBAL API 
@@ -21,7 +22,15 @@ public:
  virtual bool Initialize_API(void* windowHandle) = 0;
  virtual void destroy_RHI() = 0;
  virtual void swapBuffers() = 0;
- 
+
+ virtual const char* getVendorID();
+
+ //if the card is NOT NVIDIA
+ virtual void insert_VRAMbudget(BT_u64 vramBudget);
+
+ //Memory
+ virtual BT_u64 getVRAMbudget();
+ virtual brii::GraphicsCard getGraphicsCard();
 
 };
 

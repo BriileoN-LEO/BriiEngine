@@ -82,12 +82,11 @@ std::unordered_set<std::string> OpenGL_RHI::get_OpenGL_Extensions()
 
 void OpenGL_RHI::set_GpuDeviceInfo()
 {
- brii::GPU_DeviceInfo devInf {};
 
- devInf.apiNameStrID = brii::save_str_hash("OpenGL", BF_locString::RHI_str_t);
- devInf.rendererStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_RENDERER))), BF_locString::RHI_str_t);
- devInf.vendorStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_VENDOR))), BF_locString::RHI_str_t);
- devInf.versionStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_VERSION))), BF_locString::RHI_str_t);
+ deviceInfo.apiNameStrID = brii::save_str_hash("OpenGL", BF_locString::RHI_str_t);
+ deviceInfo.rendererStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_RENDERER))), BF_locString::RHI_str_t);
+ deviceInfo.vendorStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_VENDOR))), BF_locString::RHI_str_t);
+ deviceInfo.versionStrID = brii::save_str_hash(BT_String(reinterpret_cast<const char*>(glGetString(GL_VERSION))), BF_locString::RHI_str_t);
 
  GLint glMajor{};
  GLint glMinor{};
@@ -104,20 +103,22 @@ void OpenGL_RHI::set_GpuDeviceInfo()
   {
    GLint maxComputeInvocations{};
    glGetIntegerv(GL_MAX_COMPUTE_WORK_GROUP_INVOCATIONS, &maxComputeInvocations); 
-   devInf.max_ComputeInvocations = static_cast<BT_u32>((maxComputeInvocations > 0) ? maxComputeInvocations : 0u);
+   deviceInfo.max_ComputeInvocations = static_cast<BT_u32>((maxComputeInvocations > 0) ? maxComputeInvocations : 0u);
   
    GLint maxImageUnits{};
    glGetIntegerv(GL_MAX_IMAGE_UNITS, &maxImageUnits);
-   devInf.max_ImageUnits = static_cast<BT_u32>((maxImageUnits > 0) ? maxImageUnits : 0u);
+   deviceInfo.max_ImageUnits = static_cast<BT_u32>((maxImageUnits > 0) ? maxImageUnits : 0u);
   }
 
   else if(glMinor == 2)
   {
    GLint maxImageUnits{};
    glGetIntegerv(GL_MAX_IMAGE_UNITS, &maxImageUnits);
-   devInf.max_ImageUnits = static_cast<BT_u32>((maxImageUnits > 0) ? maxImageUnits : 0u);
+   deviceInfo.max_ImageUnits = static_cast<BT_u32>((maxImageUnits > 0) ? maxImageUnits : 0u);
   }
  }
+
+////MEMORY VRAM INFO////
 
  const auto extOpenGL { get_OpenGL_Extensions() };
  auto hasExt = [&extOpenGL](const char* ext) -> bool
@@ -127,38 +128,40 @@ void OpenGL_RHI::set_GpuDeviceInfo()
  //INFO of VRAM in NVIDIA cards
  if(hasExt("GL_NVX_gpu_memory_info"))
  {
-  GLint memKB{}; ///Number of kilo byres available in the video card memory
-
-  glGetIntegerv(GL_GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX, &memKB);  
-  if(memKB > 0)
-  {
-   devInf.vram_stats.VRAM_BudgetBytes = static_cast<BT_u64>(memKB) * 1024ULL;
-  }
+  deviceInfo.GC_brand = brii::GraphicsCard::NVIDIA;
+  memoryInfo.BudgetBytes = getVRAMbudget();
  }
 
   //INFO of VRAM in AMD cards
- /*
+ 
  else if(hasExt("GL_ATI_meminfo"))
  {
+  deviceInfo.GC_brand = brii::GraphicsCard::AMD;  
+  /*
   GLint memInfoKB[4]{};
-  
   glGetIntegerv(GL_TEXTURE_FREE_MEMORY_ATI, memInfoKB);
   if(memInfoKB[0] > 0)
   {
    devInf.vram_stats.VRAM_BudgetBytes = static_cast<BT_u64>(memInfoKB[0]) * 1024ULL;
-  }  
- }*/
-  
- if(devInf.vram_stats.VRAM_BudgetBytes <= 0)
- {
-   const char* vendor { vendorName_to_StrID(glGetString(GL_VENDOR)) };  
-   if(brii::init_GpuMemInfo(vendor))
-  {
-   ///consult the total of vram in MemoryManager.h, change somethings in the file .h or change the name 
-   ///the ManagerResources will manage the memory, so add this class
-
-  }
+  } 
+  */
  }
+
+ else
+ {
+  deviceInfo.GC_brand = brii::GraphicsCard::INTEL;
+ }
+ 
+ deviceInfo.supports_SubgroupOps = hasExt("GL_KHR_shader_subgroup");
+ deviceInfo.supports_Int64Atomics = hasExt("GL_NV_shader_atomic_int64");
+ deviceInfo.supports_Float16 = hasExt("GL_NV_gpu_shader5") || hasExt("GL_AMD_gpu_shader_half_float");
+ deviceInfo.supports_BufferDeviceAdress = false;
+
+ ////CONTINUE HERE 28/12/2026
+ ///create the functions to read the files from the Memory_Monitor to consult the files from memory in Linux
+ ///see the next steps in to initialize the RHI and see if the next steps the memory are involve, to invoke an special function to consult the memory monitor and not make the consult after the initizalization in the Application_PC.cpp
+
+ ///implement the other device info variables from the extensions of OpenGL
 
  ///CONTINUE HERE 
  ///make the iterator class for iterate in directories, continue making it in FileSystem, WRITE THE DIRECTORY ERRORS IN getErrorDir
@@ -193,7 +196,7 @@ bool OpenGL_RHI::Initialize_API(void* windowHandle)
  }
 
  set_GpuDeviceInfo();
-
+ 
 
  return true;
 }
@@ -208,6 +211,28 @@ void OpenGL_RHI::swapBuffers()
 
 }
 
+const char* OpenGL_RHI::getVendorID()
+{
+ return vendorName_to_StrID(glGetString(GL_VENDOR));  
 
+}
+
+BT_u64 OpenGL_RHI::getVRAMbudget()
+{
+  GLint memKB{}; ///Number of kilo byres available in the video card memory
+
+  glGetIntegerv(GL_GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX, &memKB);  
+  if(memKB > 0)
+  {
+   return static_cast<BT_u64>(memKB) * 1024ULL;
+  }
+
+ return 0;
+}
+
+brii::GraphicsCard OpenGL_RHI::getGraphicsCard()
+{
+ return deviceInfo.GC_brand;
+}
 
 

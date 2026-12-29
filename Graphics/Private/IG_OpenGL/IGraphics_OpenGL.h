@@ -16,7 +16,8 @@ class OpenGL_RHI : public Brii_RHI
 {
  private:
  SDL_GLContext context_SDL3;
- brii::GPU_DeviceInfo deviceInfo;
+ brii::GPU_VramStats memoryInfo{};
+ brii::GPU_DeviceInfo deviceInfo{};
 
  std::unordered_set<std::string> get_OpenGL_Extensions();
  void set_GpuDeviceInfo();
@@ -32,8 +33,12 @@ class OpenGL_RHI : public Brii_RHI
  bool Initialize_API(void* windowHandle) override;
  void destroy_RHI() override;
  void swapBuffers() override;
-  
-  
+ 
+ const char* getVendorID() override;
+
+ void insert_VRAMbudget(BT_u64 vramBudget) override;
+ BT_u64 getVRAMbudget() override;
+ brii::GraphicsCard getGraphicsCard() override; 
 
 };
 

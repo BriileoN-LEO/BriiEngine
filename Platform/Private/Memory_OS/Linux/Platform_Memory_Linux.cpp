@@ -5,8 +5,6 @@
 
 namespace brii
 {
- static MemoryManager* memoryManager_linkApp{ nullptr }; 
- static MemoryMonitor* memoryMonitor_linkApp{ nullptr };
 
  //Find the card0 prefix with the name correctly, it could be any number of card
  static bool drmCardFilter(const BT_String& name)
@@ -19,7 +17,7 @@ namespace brii
   return std::isdigit(name[4]);
  }
 
- bool activate_GPUmemMonitor(const char* vendor)
+ bool MemoryMonitor::activate_GPUmemMonitor(const char* vendor)
  {
   //If theres no vendor
   //GET THE MEMORY VRAM of GPU
@@ -114,7 +112,7 @@ namespace brii
 
     BT_StringID vramDeviceDir_ID { brii::save_str_hash(pathDir_device, BF_locString::directories_user_str_t) };
 
-    memoryMonitor_linkApp->insert_GPUmemMonitor(
+    insert_GPUmemMonitor(
     GPU_MemoryMonitor
       {
        vramDeviceDir_ID,
@@ -159,7 +157,7 @@ namespace brii
    BT_String dir_vramTotal { BT_String(brii::get_str(gpu_memMonitor.dir_MemInfo)) + "/mem_info_vram_total"};
    fileSys::fileStream totalVram_File {dir_vramTotal, BF_Ios::o_readF, BF_Ios::op_standard};
    ///open and read the file "mem_info_vram_total" with the directory device in linux
-
+   
   }
 
   else
@@ -185,15 +183,3 @@ namespace brii
 }
 
 
-namespace app_BriiEngine
-{ 
- void link_MemoryMonitorPlatform(brii::MemoryMonitor* memMonitor)
- {
-  brii::memoryMonitor_linkApp = memMonitor;
- }
-
- void link_MemoryManagerPlatform(brii::MemoryManager* memManager)
- {
-  brii::memoryManager_linkApp = memManager;
- }
-}

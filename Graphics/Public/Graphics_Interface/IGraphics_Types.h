@@ -38,12 +38,15 @@ namespace brii
   };
  
 
-  struct GPU_MemoryStats
+  struct GPU_VramStats
   {
-   BT_u64 VRAM_BudgetBytes{}; //OpenGL = NVIDIA(GL_NVX_gpu_memory_info) / AMD(GL_ATI_meminfo) ///TOTAL DEDICATED MEMORY OF VRAM 
-   BT_u64 VRAM_currentUsageBytes{}; ///CURRENT USAGE BYTES OF VRAM 
-   BT_u64 VRAM_engineTrackBytes{};
-   BT_u64 VRAM_peakUsageBytes{};
+   BT_u64 BudgetBytes{}; //OpenGL = NVIDIA(GL_NVX_gpu_memory_info) / AMD(GL_ATI_meminfo) ///TOTAL DEDICATED MEMORY OF VRAM 
+   BT_u64 currentUsageBytes{}; ///real use of bytes report to the driver/hardware
+   
+   BT_u64 engineTrackBytes{}; //Sum of all categories
+  ///BT_u64 peakUsageBytes{}; ///used for memory monitor
+
+   
   };
 
   struct GPU_DeviceInfo
@@ -53,7 +56,6 @@ namespace brii
    BT_StringID vendorStrID{}; 
    BT_StringID versionStrID{};
    BT_StringID rendererStrID{};
-   GPU_MemoryStats vram_stats{};
    BT_u32 max_ComputeInvocations{}; //OpenGL 4.3 
    BT_u32 max_ImageUnits{}; // OpenGL 4.2
    GraphicsCard GC_brand{};

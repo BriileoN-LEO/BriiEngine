@@ -84,6 +84,10 @@ namespace Application
   ~BriiEngine();
  ///void insert_Settings(EngineSettings* Engine_Settings_);
 
+  bool init_MemoryManager();
+  bool init_locStrManager();
+  bool init_MemoryMonitor();
+  
   bool init_RHI();
   bool init_Window(); //Only initialize the principal window
 
